@@ -1,0 +1,19 @@
+[Event "World Cup 2023 Open"]
+[Site "Baku, Azerbaijan"]
+[Date "2023.07.30"]
+[Round "1.4"]
+[White "Jaiswal Rupesh (NEP)"]
+[Black "Guseinov Gadir (AZE)"]
+[Result "0-1"]
+[Source "https://database.lichess.org/#broadcasts"]
+[License "https://creativecommons.org/licenses/by-sa/4.0/"]
+[CatalogSource "Lichess Broadcasts"]
+[SourceNote "Main line only, headers normalized by ChessStation"]
+[BroadcastURL "https://lichess.org/broadcast/fide-world-cup-2023-open-section/round-1-game-1/2e4NVroi/pNnK64AZ"]
+
+1. e4 c5 2. Nf3 e6 3. g3 Nc6 4. Bg2 Nf6 5. Qe2 e5 6. O-O Be7 7. c3 O-O 8. Na3
+Re8 9. d3 h6 10. Nc4 Bf8 11. Re1 d6 12. Ne3 d5 13. exd5 Nxd5 14. Nxd5 Qxd5 15.
+Nd4 Nxd4 16. Bxd5 Nxe2+ 17. Rxe2 Bd6 18. d4 cxd4 19. cxd4 Bg4 20. f3 Bh3 21.
+dxe5 Rad8 22. Bb3 Bxe5 23. Kf2 Bd4+ 24. Ke1 Rxe2+ 25. Kxe2 Re8+ 26. Kd3 Bb6 27.
+Bf4 g5 28. Bd2 Bf5+ 29. Kc4 Rc8+ 30. Kd5 Rd8+ 31. Ke5 Bg6 32. Bc3 Kg7 33. Bd5
+f6+ 34. Ke6 Bf7+ 0-1

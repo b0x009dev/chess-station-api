@@ -1,0 +1,21 @@
+[Event "45th FIDE Chess Olympiad"]
+[Site "Budapest, Hungary"]
+[Date "2024.09.14"]
+[Round "4.2"]
+[White "Ivanchuk, Vasyl"]
+[Black "So, Wesley"]
+[Result "1-0"]
+[Source "https://database.lichess.org/#broadcasts"]
+[License "https://creativecommons.org/licenses/by-sa/4.0/"]
+[CatalogSource "Lichess Broadcasts"]
+[SourceNote "Main line only, headers normalized by ChessStation"]
+[BroadcastURL "https://lichess.org/broadcast/45th-chess-olympiad-budapest-2024--open-i/round-4/6wJduA1I/ncSmD0HF"]
+
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. Qc2 O-O 5. a3 Bxc3+ 6. Qxc3 d5 7. Nf3 dxc4 8.
+Qxc4 b6 9. Bg5 Ba6 10. Qa4 Qd7 11. Qc2 c5 12. dxc5 Rc8 13. Rd1 Qe7 14. Qa4 bxc5
+15. h4 c4 16. Rh3 h6 17. Qc2 Nbd7 18. Nd4 Bb7 19. Bd2 a5 20. f3 Qc5 21. Be3 c3
+22. Qxc3 Qxc3+ 23. bxc3 Rxc3 24. Bc1 Ba6 25. e4 Bxf1 26. Kxf1 Rac8 27. Bb2 R3c5
+28. g4 Nb6 29. Rh2 Nc4 30. Ke1 Nxb2 31. Rxb2 Rc3 32. a4 Ra3 33. Rb6 Rd8 34. Rb5
+g6 35. Nb3 Rc8 36. Ke2 Rc4 37. Rd8+ Kg7 38. g5 Nxe4 39. gxh6+ Kxh6 40. fxe4
+Rxe4+ 41. Kf2 Rexa4 42. Nd4 Ra2+ 43. Kg3 R4a3+ 44. Nf3 Re2 45. Rb7 Re5 46. Rxf7
+g5 47. h5 Kxh5 48. Rf6 1-0

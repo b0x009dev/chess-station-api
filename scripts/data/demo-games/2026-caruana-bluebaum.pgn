@@ -1,0 +1,18 @@
+[Event "FIDE Candidates Tournament 2026"]
+[Site "https://lichess.org/broadcast/fide-candidates-2026-open/round-5/liBI9Brw/wuNBfSXX"]
+[Date "2026.04.03"]
+[Round "5.2"]
+[White "Caruana, Fabiano"]
+[Black "Bluebaum, Matthias"]
+[Result "1-0"]
+[Source "https://database.lichess.org/#broadcasts"]
+[License "https://creativecommons.org/licenses/by-sa/4.0/"]
+[CatalogSource "Lichess Broadcasts"]
+[SourceNote "Main line only, headers normalized by ChessStation, date from the official FIDE schedule"]
+[BroadcastURL "https://lichess.org/broadcast/fide-candidates-2026-open/round-5/liBI9Brw/wuNBfSXX"]
+
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nc4 Nxe4 5. Nc3 Nxc3 6. dxc3 d5 7. Ne3 c6 8.
+Bd2 g6 9. f4 Bg7 10. Qf3 Nd7 11. O-O-O Nc5 12. f5 O-O 13. g4 Ne4 14. Bd3 Re8 15.
+Bxe4 Rxe4 16. h4 Be5 17. c4 Qb6 18. c3 Qa5 19. h5 g5 20. cxd5 Rf4 21. Qe2 cxd5
+22. Kb1 Ra4 23. c4 Qa6 24. Nxd5 f6 25. Bc3 Qxc4 26. Nxf6+ Bxf6 27. Qe8+ Kg7 28.
+h6# 1-0

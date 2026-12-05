@@ -7,8 +7,9 @@ const summaryColumns = `
 const gameColumns = `${summaryColumns}, pgn`;
 
 export async function findGames({ player, limit, offset }) {
+  const matchingGames = player ? 'MATERIALIZED' : 'NOT MATERIALIZED';
   const { rows } = await pool.query(
-    `WITH matching_games AS NOT MATERIALIZED (
+    `WITH matching_games AS ${matchingGames} (
        SELECT ${summaryColumns}
        FROM games
        WHERE $1 = ''

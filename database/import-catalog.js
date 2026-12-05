@@ -21,12 +21,17 @@ BEGIN
 END $$;
 \\copy games (id, pgn, white, black, event, game_date, result) FROM '${path}' WITH (FORMAT csv, ENCODING 'UTF8')
 DO $$
+DECLARE
+  last_id bigint;
+  first_id integer;
+  row_count bigint;
 BEGIN
-  IF (SELECT count(*) = 1000000 AND min(id) = 1 AND max(id) = 1000000 FROM games) IS NOT TRUE THEN
-    RAISE EXCEPTION 'Файл должен содержать 1000000 партий с идентификаторами от 1 до 1000000';
+  SELECT min(id), max(id), count(*) INTO first_id, last_id, row_count FROM games;
+  IF row_count = 0 OR first_id <> 1 OR last_id <> row_count THEN
+    RAISE EXCEPTION 'Файл должен содержать партии с последовательными идентификаторами от 1';
   END IF;
+  EXECUTE format('ALTER TABLE games ALTER COLUMN id RESTART WITH %s', last_id + 1);
 END $$;
-ALTER TABLE games ALTER COLUMN id RESTART WITH 1000001;
 ANALYZE games;
 `;
 

@@ -1,0 +1,15 @@
+[Event "45th FIDE Chess Olympiad"]
+[Site "Budapest, Hungary"]
+[Date "2024.09.22"]
+[Round "11.9"]
+[White "Ding, Liren"]
+[Black "Caruana, Fabiano"]
+[Result "1/2-1/2"]
+[Source "https://database.lichess.org/#broadcasts"]
+[License "https://creativecommons.org/licenses/by-sa/4.0/"]
+[CatalogSource "Lichess Broadcasts"]
+[SourceNote "Main line only, headers normalized by ChessStation"]
+[BroadcastURL "https://lichess.org/broadcast/45th-chess-olympiad-budapest-2024--open-i/round-11/gfPonCU8/gb0YC41s"]
+
+1. c4 c5 2. Nf3 g6 3. d4 cxd4 4. Nxd4 Bg7 5. e4 Nc6 6. Be3 Qb6 7. Nb3 Qd8 8. Nd4
+Qb6 9. Nb3 Qd8 10. Nd4 1/2-1/2

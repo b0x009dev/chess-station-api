@@ -1,0 +1,19 @@
+[Event "FIDE Candidates 2024"]
+[Site "Toronto, Canada"]
+[Date "2024.04.13"]
+[Round "8"]
+[White "Nakamura, Hikaru"]
+[Black "Caruana, Fabiano"]
+[Result "1-0"]
+[Source "https://database.lichess.org/#broadcasts"]
+[License "https://creativecommons.org/licenses/by-sa/4.0/"]
+[CatalogSource "Lichess Broadcasts"]
+[SourceNote "Main line only, headers normalized by ChessStation"]
+[BroadcastURL "https://lichess.org/broadcast/fide-candidates-2024--open/round-8/nUycmG6L/SKYfaPnS"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. d3 Bc5 6. O-O d6 7. c3 O-O 8. Re1
+Ne7 9. Nbd2 Ng6 10. Nf1 d5 11. exd5 Nxd5 12. Bb3 c6 13. d4 exd4 14. Nxd4 Nf6 15.
+h3 Bxd4 16. cxd4 Nd5 17. Bc2 Be6 18. Ng3 Ndf4 19. Re4 Nd5 20. a3 Re8 21. Bd2 Nf6
+22. Bg5 h6 23. Bxf6 Qxf6 24. Qd2 Qg5 25. Re3 Nf4 26. h4 Qd5 27. Re4 Ng6 28. Rae1
+Nf8 29. Re5 Qd8 30. h5 Bd7 31. Rxe8 Bxe8 32. Nf5 Qf6 33. Qb4 b5 34. Ne7+ Kh8 35.
+Nd5 1-0

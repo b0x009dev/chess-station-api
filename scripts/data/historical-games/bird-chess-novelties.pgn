@@ -1,0 +1,945 @@
+[Event "London Casual Games"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "1"]
+[White "Atwood, George"]
+[Black "Wilson, J"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 d6 3. d4 f5 4. dxe5 fxe4 5. Ng5 d5 6. e6 Nh6 7. Nc3 c6 8. Ngxe4
+dxe4 9. Qh5+ g6 10. Qe5 Rg8 11. Bxh6 Bxh6 12. Rd1 Qe7 13. Bc4 b5 14. Bb3 a5 15.
+a4 Bg7 16. Qxe4 Bxc3+ 17. bxc3 bxa4 18. Ba2 Bb7 19. O-O c5 20. Qc4 Bc6 21. Rfe1
+Ra7 22. Qf4 Na6 1-0
+
+[Event "London Casual Games"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Atwood, George"]
+[Black "Wilson, J"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 d6 3. d4 f5 4. dxe5 fxe4 5. Ng5 d5 6. e6 Nh6 7. Nc3 c6 8. Ngxe4
+dxe4 9. Qh5+ g6 10. Qe5 Rg8 11. Bxh6 Bxh6 12. Rd1 Qe7 13. Bc4 b5 14. Bb3 a5 15.
+Nxe4 a4 16. Nf6+ Kf8 17. Nxg8 Kxg8 18. Rd8+ Qxd8 19. e7+ 1-0
+
+[Event "Match Labourdonnais-McDonnell(1)+15-6=4"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "25"]
+[White "De Labourdonnais, Louis Charles Mahe"]
+[Black "McDonnell, Alexander"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. d4 c5 3. e3 e6 4. Nf3 Nc6 5. c4 cxd4 6. exd4 dxc4 7. Bxc4 Nf6 8.
+Nc3 Be7 9. O-O O-O 10. Kh1 a6 11. Be3 b5 12. Bd3 Bb7 13. Ne5 Kh8 14. Bc2 Nb4
+15. Bb3 Nbd5 16. Nxd5 Nxd5 17. Qe2 f6 18. Nf3 Qe8 19. Rae1 Bd6 20. Bd2 Nxf4 21.
+Bxf4 Bxf4 22. Bxe6 Qh5 23. g4 Qh6 24. d5 Rae8 25. Qg2 Re7 26. Nd4 g6 27. Nc6
+Rc7 28. Re4 g5 29. Nd4 Rd8 30. Nf5 Qf8 31. Rd1 Rc5 32. Red4 Be5 33. R4d2 Rc4
+34. Ne3 Rc7 35. Qf3 Bf4 36. Rd3 Qd6 37. Nf5 Qxe6 38. dxe6 Bxf3+ 39. Kg1 Rxd3
+40. Rxd3 Rc8 41. e7 Re8 42. Rxf3 Kg8 43. Ra3 Kf7 44. Rxa6 Rc8 45. b3 Be5 46. h3
+b4 47. Kg2 Bf4 48. Kf3 Be5 49. Ke4 Bf4 50. Ra7 Be5 51. Ng7 Re8 52. Nxe8 Kxe8
+53. Kf5 Kf7 54. Rb7 h6 55. a4 1-0
+
+[Event "Match Labourdonnais-McDonnell(2) +4-5=0"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "2"]
+[White "De Labourdonnais, Louis Charles Mahe"]
+[Black "McDonnell, Alexander"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. d4 c5 3. e3 Nc6 4. Nf3 Nf6 5. c4 Bg4 6. cxd5 Bxf3 7. Qxf3 Qxd5 8.
+Qxd5 Nxd5 9. Bb5 cxd4 10. exd4 Nb4 11. Na3 O-O-O 12. Bxc6 Nxc6 13. Be3 Nxd4 14.
+O-O-O e5 15. Nc4 Bc5 16. Bxd4 exd4 17. Rhe1 f6 18. Re6 Rhe8 19. Rde1 Rxe6 20.
+Rxe6 Kd7 21. f5 Re8 22. Rxe8 Kxe8 23. Kc2 Kd7 24. Kd3 Kc6 25. Ke4 Kb5 26. Nd2
+Kb4 27. Kd3 Bd6 28. Nf3 Be5 29. h4 Kc5 30. Ke4 h5 31. Nd2 b5 32. Nb3+ Kc4 33.
+Na5+ Kb4 34. Nc6+ Kc4 35. Na5+ Kb4 36. Nc6+ Kc5 37. Na5 b4 38. Nb3+ Kc4 39.
+Nd2+ Kb5 40. b3 a5 41. Kd5 Bf4 42. Nc4 d3 43. Nb2 d2 44. Ke4 Be5 45. Nd1 Bg3
+46. Ke3 Be1 47. Ke2 Kc5 48. Ne3 Kd4 49. Nc4 Kc3 50. Kd1 a4 51. Na5 axb3 52.
+axb3 Bxh4 53. Nc4 Bg5 0-1
+
+[Event "Match Saint Amant -Walker +5-1=0"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "De Saint Amant, Pierre Charles Four"]
+[Black "Walker, George"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. Nf3 e6 3. d4 Nf6 4. c4 dxc4 5. Nc3 Bb4 6. e3 Nc6 7. Bxc4 Nd5 8. Qd3
+Na5 9. O-O Nxc4 10. Qxc4 Bxc3 11. bxc3 O-O 12. e4 Nb6 13. Qd3 Bd7 14. Ba3 Re8
+15. Rad1 f5 16. exf5 exf5 17. Ne5 Qf6 18. Bc5 Be6 19. c4 Rad8 20. d5 c6 21. d6
+g5 22. Bd4 Qh6 23. fxg5 Qxg5 24. Rf3 f4 25. Rdf1 Rf8 26. Qe4 Nxc4 27. Nxc4 Bxc4
+28. h4 Bd5 29. Qe7 Qg6 30. h5 Qh6 31. Rxf4 Rxf4 32. Qxd8+ Rf8 33. Rxf8+ Qxf8
+34. Qg5+ Kf7 35. Qf6+ Kg8 36. d7 1-0
+
+[Event "Match Saint Amant-Fraser"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "De Saint Amant, Pierre Charles Four"]
+[Black "Fraser, William"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 f5 2. Nf3 Nf6 3. d4 d5 4. c4 c6 5. e3 e6 6. Nc3 Na6 7. cxd5 cxd5 8. Bxa6
+bxa6 9. O-O Bd7 10. a4 Bb4 11. Bd2 Bxc3 12. Bxc3 O-O 13. b3 Ne4 14. Bb2 Rb8 15.
+Ne5 Be8 16. Qd3 Rf6 17. Rfc1 Rh6 18. Rc2 Qb6 19. Rac1 Qd8 20. Qxa6 Qh4 21. Nf3
+Qh5 22. Rc8 Rxc8 23. Rxc8 Rf6 24. Qc6 Rf8 25. Ba3 h6 26. Qxe6+ 1-0
+
+[Event "Match Saint Amant -Walker +5-1=0"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Walker, George"]
+[Black "De Saint Amant, Pierre Charles Four"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 d6 4. Nf3 e6 5. e3 Be7 6. Bd3 O-O 7. O-O c6 8. Bc2 d5
+9. cxd5 cxd5 10. Bd2 Nc6 11. Qe2 a6 12. a3 Bd6 13. b4 Ne4 14. b5 Nxc3 15. Bxc3
+axb5 16. Qxb5 Rxa3 17. Rxa3 Bxa3 18. Ra1 Bd6 19. Bd3 Qc7 20. Bd2 Bd7 21. Qb3
+Rb8 22. Rc1 Ra8 23. Ne5 Bxe5 24. dxe5 g6 25. f4 Qb8 26. Rb1 Bc8 27. Qb6 Qa7 28.
+Qc7 d4 29. e4 fxe4 30. f5 Qb8 31. Qxb8 Nxb8 32. Bxe4 gxf5 33. Bxb7 Bxb7 34.
+Rxb7 Ra1+ 35. Kf2 Nc6 36. Bh6 Nxe5 37. Rg7+ Kh8 38. h3 Ra2+ 39. Kg3 f4+ 40.
+Kxf4 Nf7 41. Rxf7 Rf2+ 42. Ke4 Rxf7 43. Kxd4 Rf6 0-1
+
+[Event "Casuals Staunton-Cochrane"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Cochrane, John"]
+[Black "Staunton, Howard"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 d6 5. b4 Bb6 6. a4 a6 7. a5 Ba7 8. h3 Nf6
+9. d3 h6 10. O-O O-O 11. Nh2 Ne7 12. Kh1 Ng6 13. f4 exf4 14. Bxf4 Be6 15. Nd2
+Nxf4 16. Rxf4 Be3 17. Rf1 Bxd2 18. Qxd2 Bxc4 19. dxc4 Nxe4 20. Qe3 f5 21. g4
+Qh4 22. Kg2 fxg4 23. Nxg4 Ng5 24. Qd3 h5 25. Nh2 Qe4+ 26. Qxe4 Nxe4 27. Rxf8+
+Rxf8 28. Re1 Nxc3 29. Re7 Rf7 30. Re8+ Kh7 31. Nf3 Rf4 32. Rb8 Rxc4 33. Rxb7
+Nb5 34. Ng5+ Kg6 35. Ne6 Kf6 0-1
+
+[Event "Match Von Heydebrand-Hanstein"]
+[Site "Berlin"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Hanstein, Wilhelm"]
+[Black "Von Heydebrand und der Lasa, Tassilo"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nge7 5. c3 O-O 6. b4 Bb6 7. a4 a6 8. Bc4
+d6 9. d3 h6 10. Be3 Ba7 11. Nbd2 Kh8 12. Qb3 f5 13. Bxa7 Rxa7 14. Nh4 f4 15.
+Bf7 Kh7 16. Nhf3 g6 17. d4 Kg7 18. Bc4 g5 19. Be2 g4 20. Ne1 Ng6 21. d5 Nce7
+22. Qd1 h5 23. c4 Ng8 24. Ra3 Qg5 25. Qc2 Nf6 26. c5 dxc5 27. bxc5 h4 28. Kh1
+g3 29. Nef3 Qh6 30. h3 Ng4 31. Kg1 gxf2+ 32. Rxf2 Nxf2 33. Kxf2 Kh8 34. Qb2 Qg7
+35. Nc4 Re8 36. Rb3 Qf6 37. Na5 Ne7 38. Nxb7 Bxb7 39. Rxb7 Rxb7 40. Qxb7 Qg7
+41. Bf1 Qg6 42. Qxa6 Qxe4 43. Qh6+ Kg8 44. Qe6+ Kg7 45. Qxe5+ Qxe5 46. Nxe5
+Nxd5 47. Nf3 Nc3 48. Nxh4 Ne4+ 49. Kf3 Nxc5 50. Bb5 Ra8 51. Kxf4 Nxa4 52. Nf5+
+Kf8 53. g4 Ra5 54. Bc4 Nb6 55. Bd3 c5 56. h4 c4 57. Bc2 Nd5+ 58. Ke4 Nf6+ 59.
+Kd4 Nxg4 60. Kxc4 1/2-1/2
+
+[Event "Match Cochrane-Saint Amant +2-1=1"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "De Saint Amant, Pierre Charles Four"]
+[Black "Cochrane, John"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. Bxc6 dxc6 5. O-O Bg4 6. h3 Bxf3 7. Qxf3 Ne7
+8. Qe2 Ng6 9. c3 Qd6 10. b4 Bb6 11. a4 a5 12. b5 Nf4 13. Qg4 h5 14. Qxg7 O-O-O
+15. d4 Rhg8 16. Qxe5 Nxh3+ 17. Kh2 Qxe5+ 18. dxe5 Nxf2 19. bxc6 Rg4 20. cxb7+
+Kxb7 21. Nd2 Rdg8 22. Rxf2 Bxf2 0-1
+
+[Event "Casuals Staunton-Cochrane"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Staunton, Howard"]
+[Black "Cochrane, John"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. d4 c5 3. c3 Nc6 4. Nf3 e6 5. e3 Nf6 6. Bd3 Ne4 7. O-O f5 8. Bb5 Bd7
+9. Nbd2 cxd4 10. Bxc6 Bxc6 11. cxd4 Be7 12. Nxe4 fxe4 13. Ne5 O-O 14. Bd2 Bd6
+15. Qg4 Qe7 16. a3 a5 17. b4 Bxe5 18. fxe5 b6 19. bxa5 bxa5 20. Rxf8+ Kxf8 21.
+Rc1 Qd7 22. Rc5 a4 23. Bb4 Kg8 24. Rc2 Bb5 25. Rf2 Rc8 26. h4 Rc1+ 27. Kh2 Rf1
+28. Rxf1 Bxf1 29. Qf4 Qf7 1/2-1/2
+
+[Event "Match Von Heydebrand-Von Jaenisch"]
+[Site "Berlin"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Von Jaenisch, Carl Friedrich"]
+[Black "Von Heydebrand und der Lasa, Tassilo"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. e3 Bb4 5. Qb3 Nc6 6. d5 Bxc3+ 7. bxc3 Ne5 8. f3
+b6 9. Nh3 O-O 10. Nf2 Kh8 11. e4 fxe4 12. fxe4 Neg4 13. Nxg4 Nxg4 14. Be2 exd5
+15. exd5 Qh4+ 16. g3 Qh3 17. Bxg4 Qxg4 18. Qc2 Qf3 19. Bf4 Re8+ 20. Kd2 Re2+
+21. Kc1 Qxh1+ 0-1
+
+[Event "Match Von der Lasa-Von Jaenisch +2-1=1"]
+[Site "Berlin"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Von Jaenisch, Carl Friedrich"]
+[Black "Von Heydebrand und der Lasa, Tassilo"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. f3 c5 5. e3 b6 6. Bd3 Bb7 7. Nh3 Nc6 8. Bc2 h6
+9. a3 g6 10. Nf2 Bd6 11. d5 Ne5 12. b3 a6 13. e4 Nh5 14. f4 Nf7 15. e5 Bb8 16.
+Rg1 Ng7 17. g4 Kf8 18. gxf5 gxf5 19. Rg3 Rh7 20. Qe2 Qe8 21. d6 Ba7 22. Be3 Nh8
+23. Nd3 Qh5 24. Qf2 Rc8 25. Kd2 Qe8 26. Bd1 h5 27. Bf3 Bc6 28. Bxc6 Rxc6 29.
+Rag1 h4 30. R3g2 Nf7 31. Ne1 Qd8 32. Nf3 b5 33. Nxh4 Qxh4 34. Qxh4 Rxh4 35.
+Rxg7 Rxh2+ 36. Kd1 Rh8 37. cxb5 axb5 38. Nxb5 Bb6 39. Nc3 Bd8 40. Na4 c4 41.
+bxc4 Rxc4 42. Nc5 Rc3 43. Nxd7+ Ke8 44. Nc5 Rf8 45. Nxe6 Rxe3 46. Nxf8 Bb6 47.
+R1g6 Nxe5 48. Re7+ Kxf8 49. fxe5 Bd8 50. Rf6+ 1-0
+
+[Event "Match Saint Amant-Staunton +3-2=1"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Staunton, Howard"]
+[Black "De Saint Amant, Pierre Charles Four"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. c4 c6 3. Nc3 e6 4. Bf4 d5 5. e3 Nf6 6. Nf3 Be7 7. Be2 O-O 8. O-O
+Bd6 9. Ne5 dxc4 10. Bxc4 Nd5 11. Bg3 Bxe5 12. Bxe5 Nd7 13. Bg3 N7b6 14. Bb3 h6
+15. a3 Qe7 16. Rc1 Bd7 17. Nxd5 Nxd5 18. Bxd5 exd5 19. Be5 Kh7 20. f4 a6 21.
+Rf3 Rf7 22. Rg3 Rg8 23. Qh5 Qe6 24. Rf1 Be8 25. Qh4 Qe7 26. Rg5 Qe6 27. Rf3 Rd7
+28. Qh3 Rf7 29. Rfg3 b6 30. Qh5 Rb7 31. Qh4 Rf7 32. Qh3 c5 33. dxc5 bxc5 34.
+Rh5 d4 35. exd4 cxd4 36. Rhg5 Qc8 37. Rf3 Bb5 38. Kf2 Qc2+ 39. Kg3 Be2 40. Bxd4
+Bxf3 41. gxf3 g6 42. Kh4 Qd2 43. Be5 Qd8 44. Kg3 Qd1 45. Kh4 Qe1+ 46. Rg3 Qd2
+47. Qg2 Qd8+ 48. Kh3 Rd7 49. Qc2 Qb6 50. a4 Qe6 51. Rg1 g5 52. Rc1 g4+ 53. Kg3
+gxf3+ 54. Kxf3 Qg6 55. Ke3 Qg4 56. Rf1 Rgd8 57. Bc3 Rd3+ 58. Kf2 Qf3+ 0-1
+
+[Event "Match Staunton-Saint Amant +11-6=4"]
+[Site "Paris"]
+[Date "????.??.??"]
+[Round "20"]
+[White "Staunton, Howard"]
+[Black "De Saint Amant, Pierre Charles Four"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. c4 e6 2. e4 c6 3. d4 d5 4. exd5 exd5 5. Nc3 Nf6 6. Nf3 Be7 7. Bd3 O-O 8. O-O
+Bg4 9. Be3 Nbd7 10. b3 h6 11. Kh1 Bb4 12. Ne2 Bd6 13. Bf4 Bxf4 14. Nxf4 Nh5 15.
+Nxh5 Bxh5 16. Be2 Re8 17. Re1 Qc7 18. Ng1 Bxe2 19. Rxe2 Nf6 20. Qd3 Ng4 21. Nf3
+Re4 22. h3 Rae8 23. Ne5 Nxe5 24. Rxe4 Nxd3 0-1
+
+[Event "Match Saint Amant-Staunton +3-2=1"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "3"]
+[White "De Saint Amant, Pierre Charles Four"]
+[Black "Staunton, Howard"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. b4 Bb6 6. d3 d6 7. Bg5 a6 8. h3 O-O
+9. Nbd2 Be6 10. O-O Kh8 11. Qb3 Bxc4 12. Nxc4 Ba7 13. Ne3 Ne7 14. Kh2 c6 15.
+Nh4 Neg8 16. g3 h6 17. Bxf6 Nxf6 18. Rae1 Rc8 19. f4 exf4 20. gxf4 Bxe3 21.
+Rxe3 Ng4+ 22. hxg4 Qxh4+ 23. Kg2 Qxg4+ 24. Rg3 Qe2+ 25. Rf2 Qh5 26. f5 b5 27.
+Qb2 c5 28. Rf1 Qh4 29. f6 g6 30. Qd2 Kg8 31. Qf2 Qh5 32. Rh1 Qe5 33. Rxh6 cxb4
+34. Rgh3 Qg5+ 35. Kh2 Qxh6 36. Rxh6 1-0
+
+[Event "Paris"]
+[Site "Paris"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Kieseritzky, Lionel Adalbert BF"]
+[Black "De Saint Amant, Pierre Charles Four"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. a3 f5 2. d4 e6 3. c4 c5 4. dxc5 Bxc5 5. Nc3 Nf6 6. b4 Bb6 7. Bf4 O-O 8. Bd6
+Re8 9. c5 Bc7 10. Nb5 Bxd6 11. Nxd6 Rf8 12. Rc1 Nc6 13. Nf3 Ne4 14. e3 b6 15.
+Nxe4 fxe4 16. Nd4 Nxd4 17. Qxd4 bxc5 18. Rxc5 Bb7 19. Bb5 Bd5 20. O-O Qb6 21.
+Rd1 d6 22. Rxd5 exd5 23. Qxd5+ Kh8 24. Bc6 Rac8 25. b5 Qc5 26. Qxd6 Qxd6 27.
+Rxd6 Rfd8 28. Rd4 Kg8 29. g3 Rxd4 30. exd4 Kf8 31. Kf1 Rd8 32. d5 Ke7 33. Ke2
+Kd6 34. Ke3 Ke5 35. a4 Rf8 36. a5 Rf3+ 37. Ke2 Ra3 38. a6 g5 39. g4 Kd6 40. Kd2
+Kc5 41. Kc2 Rf3 42. d6 Rxf2+ 43. Kd1 e3 44. d7 Rd2+ 45. Ke1 Kb6 46. h3 Kc7 47.
+Kf1 h6 48. Ke1 Rb2 49. Kf1 Rf2+ 50. Ke1 Rb2 1/2-1/2
+
+[Event "Bristol Chess Club Casual Games"]
+[Site "Bristol"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Williams, Elijah"]
+[Black "Henderson, John"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 f5 2. d4 d5 3. Nf3 c5 4. e3 e6 5. Bd3 c4 6. Be2 Nf6 7. O-O Bd7 8. b3 b5
+9. bxc4 bxc4 10. Ne5 Nc6 11. Bh5+ g6 12. Nxg6 hxg6 13. Bxg6+ Ke7 1-0
+
+[Event "London casual"]
+[Site "London"]
+[Date "1848.??.??"]
+[Round "?"]
+[White "Bird, Henry Edward"]
+[Black "Simons, Arthur"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. c3 Qe7 5. O-O Nf6 6. d4 exd4 7. e5 Nd5 8.
+cxd4 Bb6 9. Bg5 Qb4 10. Bd3 Nxd4 11. a3 Qxb2 12. Nbd2 Nxf3+ 13. Qxf3 h6 14. Nc4
+Qd4 15. Bc1 Qxa1 16. Qxd5 Qd4 17. Qf3 O-O 18. Bxh6 d5 19. Bxg7 dxc4 20. Qh5 f5
+21. Qh8+ Kf7 22. Qxf8+ Ke6 23. Bxc4+ 1-0
+
+[Event "London casual"]
+[Site "London"]
+[Date "1848.??.??"]
+[Round "?"]
+[White "Bird, Henry Edward"]
+[Black "Simons, Arthur"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Bc5 4. O-O Nge7 5. c3 O-O 6. d4 exd4 7. cxd4 Bb6 8.
+d5 Nb8 9. Bg5 f6 10. d6 cxd6 11. Bf4 a6 12. Bc4+ d5 13. Bxd5+ Kh8 14. Bd6 Bc7
+15. Bxe7 Qxe7 16. Nh4 Nc6 17. f4 Qc5+ 18. Kh1 Ne7 19. Nc3 d6 20. f5 Ba5 21. Rc1
+Qe3 22. Rf3 Qg5 23. Rh3 Bxc3 24. Rcxc3 Bd7 25. Rcg3 Qf4 26. Rg4 Qe5 1-0
+
+[Event "London casual"]
+[Site "London"]
+[Date "1850.??.??"]
+[Round "?"]
+[White "Bird, Henry Edward"]
+[Black "Smith, Charles French"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 f5 3. Bc4 Qf6 4. d4 fxe4 5. dxe5 Qe7 6. Ng5 Nh6 7. O-O Nc6 8.
+Nxh7 Qxe5 9. Nxf8 Ng4 10. g3 Nd4 11. Ng6 Qh5 12. Nh4 Nf3+ 13. Nxf3 Nxh2 14. Nh4
+Nf3+ 15. Kh1 Qg4 0-1
+
+[Event "London casual"]
+[Site "London"]
+[Date "1849.??.??"]
+[Round "?"]
+[White "Bird, Henry Edward"]
+[Black "Smith, Charles French"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 Bg7 5. O-O h6 6. d4 d6 7. g3 g4 8. Nh4 f3
+9. c3 Ne7 10. Bf4 Bf6 11. Nxf3 gxf3 12. Qxf3 Ng6 13. e5 dxe5 14. dxe5 Bg7 15.
+Bxf7+ Kf8 16. Bxg6 Ke7 17. Bg5+ hxg5 18. Qf7# 1-0
+
+[Event "Match Bird-Falkbeer +7-7=3"]
+[Site "London"]
+[Date "1859.??.??"]
+[Round "?"]
+[White "Bird, Henry Edward"]
+[Black "Falkbeer, Ernst Karl"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. Nf3 Nc6 3. d4 Bf5 4. e3 a6 5. Bd3 Nh6 6. Nc3 e6 7. a3 Bxd3 8. Qxd3
+Be7 9. O-O Nf5 10. Nxd5 Qxd5 11. e4 Qd7 12. exf5 exf5 13. c4 O-O-O 14. Be3 f6
+15. b4 Rhe8 16. Rfe1 Bf8 17. Rad1 h6 18. d5 g5 19. Qc2 Nxb4 20. axb4 Bxb4 21.
+Re2 Re4 22. Bf2 Rde8 23. Rxe4 fxe4 24. Nd4 e3 25. Bg3 Bc5 26. Qe2 Re4 27. Nb3
+Ba7 28. Kh1 gxf4 29. Bh4 Qa4 30. Bxf6 Bb6 31. c5 Qxb3 32. cxb6 Qxb6 33. d6 cxd6
+34. Rc1+ Kb8 35. Qd3 Re8 36. Qg6 Qb5 37. Bd4 Qd7 38. Qxh6 e2 39. Re1 Qe7 40.
+Qxf4 Rf8 41. Rxe2 Rxf4 42. Rxe7 Rxd4 43. h3 b5 44. g4 b4 45. g5 b3 46. g6 Rd1+
+47. Kg2 b2 48. g7 Rg1+ 49. Kxg1 b1=Q+ 50. Kg2 1/2-1/2
+
+[Event "British CA-05 Grand Tournament"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Owen, John"]
+[Black "Steinitz, William"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. c4 f5 2. e3 e6 3. a3 Nf6 4. Nc3 Be7 5. Nf3 O-O 6. d4 b6 7. d5 Bd6 8. Bd3 Bb7
+9. O-O Kh8 10. Bc2 Na6 11. b4 Qe8 12. Bb2 Qh5 13. Nb5 exd5 14. Nxd6 cxd6 15.
+Bxf6 Rxf6 16. cxd5 Nc7 17. Bb3 Rh6 18. Rc1 Ne8 19. Rc4 g5 20. h4 g4 21. Ng5 Ba6
+22. Rf4 Bxf1 23. Rxf5 Rf6 24. Qd4 Qg6 25. Bc2 Qg7 26. Rxf6 Nxf6 27. Kxf1 Re8
+28. Qf4 h6 29. Ne4 Rf8 30. Kg1 g3 31. Nxg3 Ng4 32. Qd4 Qxd4 33. exd4 Rc8 34.
+Bf5 Rc1+ 35. Nf1 Nf6 36. f3 Nxd5 37. Bxd7 Ne3 38. Bb5 Ra1 39. Kf2 Nxf1 40. Bxf1
+Rxa3 41. b5 Kg7 42. g4 Kf6 43. f4 Rb3 44. Be2 h5 45. g5+ Kf5 46. Bxh5 Kxf4 47.
+Bf7 Rh3 48. g6 Rf3+ 49. Ke2 Rg3 50. h5 Kf5 51. Kf2 Rg5 52. Kf3 Kf6 53. h6 Rxb5
+54. Be8 Rg5 55. g7 b5 56. Kf4 b4 57. h7 Kxg7 58. Kxg5 Kxh7 59. Ba4 Kg7 60. Bb3
+Kf8 61. Kf6 1-0
+
+[Event "Match Steinitz-Bird +7-5=5"]
+[Site "London"]
+[Date "1866.12.??"]
+[Round "4"]
+[White "Bird, Henry Edward"]
+[Black "Steinitz, William"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Nxe4 5. Re1 Nd6 6. Bxc6 dxc6 7. d4 e4 8.
+Nc3 f5 9. Ne5 Be6 10. d5 cxd5 11. Nxd5 Nf7 12. Nf4 Qf6 13. Nf3 Be7 14. Nh5 Qg6
+15. Nd4 Bd7 16. c4 O-O-O 17. Nf4 Qd6 18. Nd5 Ne5 19. Qb3 Rhe8 20. Bf4 g5 21. c5
+Qa6 22. Bxe5 Ba4 23. Nxc7 Bxb3 24. Nxa6 Bc4 25. Nc7 Rg8 26. Nxf5 Bf8 27. Nd6+
+1-0
+
+[Event "London Simpson's Divan casual"]
+[Site "London"]
+[Date "1868.??.??"]
+[Round "?"]
+[White "Bird, Henry Edward"]
+[Black "Steinitz, William"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. d4 exd4 5. e5 Ne4 6. Nxd4 Be7 7. O-O Nxd4 8.
+Qxd4 Nc5 9. f4 b6 10. f5 Nb3 11. Qe4 Nxa1 12. f6 Bc5+ 13. Kh1 Rb8 14. e6 Rg8
+15. Qxh7 Rf8 16. exf7+ Rxf7 17. Re1+ Be7 18. Qg8+ Rf8 19. f7# 1-0
+
+[Event "Match Steinitz-Zukertort +7-1=4"]
+[Site "London"]
+[Date "1872.??.??"]
+[Round "10"]
+[White "Steinitz, William"]
+[Black "Zukertort, Johannes Hermann"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Be7 5. c4 Bb4+ 6. Nfd2 Ne4 7. Bxe4 fxe4 8.
+O-O Bxd2 9. Nxd2 d5 10. f3 exf3 11. Rxf3 Nc6 12. e3 Qe7 13. Rf2 dxc4 14. Ne4
+Bd7 15. Qh5+ g6 16. Qb5 Qb4 17. Qg5 Qe7 18. Nf6+ Kd8 19. Bd2 Kc8 20. Bc3 Rf8
+21. e4 b6 22. d5 Nd8 23. Raf1 Kb7 24. a3 a5 25. Nxh7 Qxg5 26. Nxg5 Rxf2 27.
+Rxf2 exd5 28. exd5 c6 29. dxc6+ Nxc6 30. Rf7 Kc7 31. Ne6+ Kd6 32. Nf8 Bf5 33.
+Nxg6 Bxg6 34. Rf6+ Kc5 35. Rxg6 b5 36. Rg5+ Kb6 37. h4 b4 38. axb4 axb4 39. Bg7
+Rg8 40. Kf2 b3 41. Ke3 Rd8 42. h5 Rd3+ 43. Ke2 Nd4+ 44. Bxd4+ Rxd4 45. h6 c3
+46. h7 Rd2+ 47. Ke3 Rh2 48. Rg6+ Kc5 49. Rg5+ Kc4 50. Rg4+ Kc5 51. bxc3 Rxh7
+52. Rb4 Ra7 53. Rxb3 Kc4 54. Rb8 Kxc3 55. Rc8+ 1-0
+
+[Event "Match Steinitz-Zukertort +7-1=4"]
+[Site "London"]
+[Date "1872.??.??"]
+[Round "12"]
+[White "Steinitz, William"]
+[Black "Zukertort, Johannes Hermann"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Be7 5. O-O O-O 6. c4 Qe8 7. Nc3 d5 8. Ne5
+c6 9. b3 Ne4 10. Bb2 Nd7 11. Nd3 Ndf6 12. Qc2 Bd6 13. Nxe4 fxe4 14. Ne5 Bxe5
+15. dxe5 Ng4 16. h3 Nh6 17. g4 Qe7 18. f3 exf3 19. exf3 Bd7 20. f4 Qc5+ 21. Kh1
+b5 22. Rad1 bxc4 23. Bd4 Qe7 24. bxc4 a5 25. Qf2 Rfc8 26. Bc5 Qe8 27. Rfe1 Rab8
+28. f5 exf5 29. e6 Bxe6 30. cxd5 fxg4 31. Rxe6 Qh5 32. dxc6 g3 33. Qd4 Nf5 34.
+Qd5 Kh8 35. Re5 1-0
+
+[Event "Match Bird-Wisker (2) +6-4=2"]
+[Site "London"]
+[Date "1873.??.??"]
+[Round "?"]
+[White "Wisker, John"]
+[Black "Bird, Henry Edward"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e3 f5 2. g3 Nf6 3. Bg2 e5 4. Ne2 d5 5. d4 e4 6. O-O b6 7. b3 Be6 8. Bb2 h5
+9. h4 Ng4 10. Nf4 Bf7 11. c4 g5 12. hxg5 Qxg5 13. Nc3 h4 14. Qe1 dxc4 15. Nb5
+Na6 16. d5 Rh6 17. bxc4 Bc5 18. Bd4 O-O-O 19. Nxa7+ Kb7 20. Nc6 Re8 21. a4 hxg3
+22. fxg3 Reh8 23. Ra2 Bxd4 24. Nxd4 Rh2 25. Rff2 Nxf2 26. Qxf2 R2h7 27. a5 Bh5
+28. axb6 cxb6 29. Nb5 Bf3 30. Bxf3 exf3 31. Qxf3 Qg4 32. Qxg4 Rh1+ 33. Kf2 fxg4
+34. Nd6+ Ka7 35. e4 R1h2+ 36. Ng2 Rf8+ 37. Nf5 Kb7 38. Ke3 Nc5 39. Rf2 Ra8 40.
+Nd6+ Kc7 41. Nb5+ Kd7 42. Rf7+ Kc8 43. Rf8+ Kb7 44. Rxa8 Kxa8 45. Nf4 Rc2 46.
+Ne6 Kb8 47. Nxc5 bxc5 48. Nd6 Kc7 49. e5 Kd7 50. Kf4 Re2 51. Ne4 Rc2 52. e6+
+Ke7 53. Ke5 Rxc4 54. d6+ Kf8 55. e7+ 1-0
+
+[Event "England consultation"]
+[Site "England"]
+[Date "????.??.??"]
+[Round "?"]
+[White "MacDonnell, George Alcock"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 h5 6. Bc4 Nh6 7. d4 d6 8. Nd3 f3
+9. g3 f5 10. Nc3 fxe4 11. Nxe4 Nf5 12. Kf2 Be7 13. Nf4 Rh7 14. Ng6 d5 15. Nxe7
+dxe4 16. Nd5 Be6 17. Bg5 Bxd5 18. Bxd8 e3+ 19. Kg1 Bxc4 20. Bg5 f2+ 21. Kh2 e2
+22. Qd2 f1=N+ 23. Rhxf1 exf1=N+ 24. Rxf1 Bxf1 25. Qe1+ Ne7 26. Qxf1 Nbc6 27. d5
+Rf7 28. Qc4 Ne5 0-1
+
+[Event "Wien International-02 25years WienerSK"]
+[Site "Vienna"]
+[Date "1882.??.??"]
+[Round "4"]
+[White "Steinitz, William"]
+[Black "Zukertort, Johannes Hermann"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. h4 g4 5. Ne5 Nf6 6. Bc4 d5 7. exd5 Bg7 8. Nc3
+O-O 9. d4 Nh5 10. Ne2 c5 11. c3 cxd4 12. cxd4 Nd7 13. Nxd7 Bxd7 14. Qd3 Rc8 15.
+Nxf4 Re8+ 16. Kd1 b5 17. Nxh5 bxc4 18. Qa3 Bxd4 19. Bd2 Qb6 20. Bc3 Re3 0-1
+
+[Event "Wien International-02 25years WienerSK"]
+[Site "Vienna"]
+[Date "1882.??.??"]
+[Round "25"]
+[White "Bird, Henry Edward"]
+[Black "Blackburne, Joseph Henry"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. Nf3 Bf5 3. e3 e6 4. b3 Nf6 5. Bb2 Be7 6. Nc3 O-O 7. Bd3 Ne4 8. Bxe4
+dxe4 9. Ne5 Nd7 10. Ng4 Bg6 11. Nf2 f5 12. Qe2 Bf6 13. O-O-O e5 14. g4 exf4 15.
+gxf5 Bxf5 16. exf4 Re8 17. Rhg1 Nf8 18. Ng4 Kh8 19. Nxf6 gxf6 20. Nd5 Re6 21.
+Ne3 Ng6 22. Nxf5 Nxf4 23. Qe3 1-0
+
+[Event "Wien International-02 25years WienerSK"]
+[Site "Vienna"]
+[Date "1882.06.21"]
+[Round "34"]
+[White "Steinitz, William"]
+[Black "Bird, Henry Edward"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. Nc3 Nf6 3. Bg5 e6 4. e4 fxe4 5. Bxf6 Qxf6 6. Nxe4 Qe7 7. c3 d5 8.
+Ng3 Nc6 9. f4 Bd7 10. Bd3 g6 11. h4 O-O-O 12. Nf3 Qf6 13. Ne2 Bd6 14. g3 Ne7
+15. Qd2 h6 16. O-O-O Kb8 17. Rdf1 h5 18. b4 Nf5 19. Ne5 Be8 20. Rf3 Qe7 21. Ng1
+Bxe5 22. fxe5 Qd7 23. Nh3 Rc8 24. Qg5 a5 25. a3 Rf8 26. Rhf1 Qc6 27. Kb2 Qb6
+28. Rc1 Bb5 29. Bxf5 exf5 30. Nf4 Bc4 31. Rf2 c5 32. Qxg6 Rc6 33. dxc5 Qb5 34.
+Qg7 Rfc8 35. e6 Rxc5 36. Qd7 Qb6 37. Rd2 axb4 38. axb4 Ra5 39. Kb1 Qe3 40. bxa5
+Qxd2 41. Rc2 Qd1+ 42. Kb2 Ba2 1-0
+
+[Event "London International Masters notcounted"]
+[Site "London"]
+[Date "1883.??.??"]
+[Round "2(1)"]
+[White "Bird, Henry Edward"]
+[Black "Winawer, Szymon"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. b4 Bb6 6. d3 d6 7. a4 a5 8. b5 Ne7
+9. O-O Ng6 10. Be3 d5 11. exd5 Bxe3 12. fxe3 Nxd5 13. Qb3 Be6 14. Bxd5 Bxd5 15.
+c4 Be6 16. Nbd2 Qe7 17. d4 f6 18. Ne4 b6 19. d5 Bf7 20. Ng3 Qd7 21. Rad1 Ne7
+22. Nh4 O-O 23. e4 Nc8 24. c5 bxc5 25. Rc1 g6 26. Rxf6 Qe7 27. Rcf1 Nd6 28. Qe3
+Ne8 29. Qg5 Nxf6 30. Ngf5 Qd8 31. Nh6+ Kh8 32. Rxf6 Bg8 33. Nxg8 Kxg8 34. Rxg6+
+hxg6 35. Qxg6+ Kh8 36. Qh5+ Kg8 37. Qg4+ 1/2-1/2
+
+[Event "London International Masters notcounted"]
+[Site "London"]
+[Date "1883.??.??"]
+[Round "3(1)"]
+[White "Bird, Henry Edward"]
+[Black "Englisch, Berthold"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. b4 Bb6 6. d3 d6 7. O-O O-O 8. Bg5
+Be6 9. Nbd2 Qe7 10. a4 a6 11. a5 Ba7 12. Kh1 h6 13. Bh4 Rad8 14. b5 Bxc4 15.
+Nxc4 axb5 16. Ne3 Bxe3 17. fxe3 Qe6 18. Qb1 g5 19. Bg3 Na7 20. c4 c6 21. c5 Nh5
+22. a6 bxa6 23. Rxa6 Qd7 24. d4 Nxg3+ 25. hxg3 Nc8 26. cxd6 f6 27. Rc1 Nxd6 28.
+Rcxc6 Ne8 29. Qxb5 g4 30. Nh4 exd4 31. exd4 Qxd4 32. Nf5 Qxe4 33. Re6 Rd1+ 34.
+Kh2 Qb1 35. Qxb1 Rxb1 36. Ra7 Rb5 37. Nxh6+ Kh8 38. Nxg4 Rg5 39. Rxe8 Rh5+ 40.
+Kg1 Rxe8 41. Nxf6 Rh1+ 42. Kxh1 Re1+ 43. Kh2 Rh1+ 44. Kxh1 1/2-1/2
+
+[Event "London International Masters"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "3(2)"]
+[White "Englisch, Berthold"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. c4 Nf6 3. Nc3 e6 4. a3 Be7 5. Bf4 O-O 6. e3 b6 7. Nf3 Bb7 8. Bd3
+Ne4 9. h4 Nxc3 10. bxc3 Bd6 11. Bxd6 cxd6 12. Qc2 h6 13. h5 Nc6 14. Nh4 Na5 15.
+f3 Rc8 16. g4 Nxc4 17. Bxc4 Rxc4 18. gxf5 Qg5 19. Kf2 Rfc8 20. Rag1 Rxc3 21.
+Qxc3 Rxc3 22. Rxg5 hxg5 23. Ng6 Kf7 24. Nh8+ Kg8 25. Ng6 g4 26. d5 gxf3 27. Rh4
+Rc2+ 28. Kg3 f2 29. Rf4 e5 30. Rf3 Ba6 31. Rxf2 Rxf2 32. Kxf2 Kf7 33. e4 Bb5
+34. Ke3 a5 35. Nh4 Ba4 36. Kd2 Kf6 37. Nf3 b5 38. Kc1 b4 39. axb4 axb4 40. Nd2
+Bb5 41. Kb2 Kg5 42. Kb3 Kxh5 43. Kxb4 Bd3 44. Ka5 Kg4 45. Kb6 Kf4 46. Kc7 Bxe4
+47. Kxd7 Bxd5 48. Kxd6 Ba2 49. Nf1 e4 50. Ke7 Kxf5 51. Ng3+ Ke5 52. Kf8 g5 53.
+Kg7 Kf4 54. Nh5+ Kf3 55. Kf6 e3 0-1
+
+[Event "London International Masters"]
+[Site "London"]
+[Date "????.??.??"]
+[Round "22"]
+[White "Chigorin, Mikhail Ivanovich"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. Bg5 h6 3. Bh4 g5 4. Bg3 d5 5. e3 Be6 6. h4 g4 7. Na3 Nf6 8. Ne2 c6
+9. Nf4 Bf7 10. c4 Qa5+ 11. Qd2 Qxd2+ 12. Kxd2 e6 13. Bd3 Bxa3 14. bxa3 dxc4 15.
+Bxc4 Ne4+ 16. Ke2 Ke7 17. Bh2 e5 18. Bxf7 exf4 19. Bg6 Kf6 20. h5 g3 21. fxg3
+fxg3 22. Raf1 gxh2 23. Rxf5+ Kg7 24. Rf7+ Kg8 25. Rxh2 b6 26. Rh4 Ng5 27. Rc7
+Na6 28. Bd3 Nxc7 0-1
+
+[Event "DSB Kongress-03 Meisterturnier"]
+[Site "Nuremberg"]
+[Date "1883.??.??"]
+[Round "8"]
+[White "Bird, Henry Edward"]
+[Black "Paulsen, Louis"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 c5 2. Nf3 d5 3. e3 a6 4. d4 e6 5. Bd3 Nf6 6. O-O Nc6 7. c3 Bd6 8. Ng5
+cxd4 9. exd4 Qc7 10. Qf3 h6 11. Nh3 Bd7 12. Nd2 Ne7 13. Qe2 O-O-O 14. a4 Nf5
+15. Nf3 g6 16. Ne5 Be8 17. Bd2 Be7 18. b4 Kb8 19. b5 a5 20. b6 Qc8 21. Rab1 Nd6
+22. Nf2 Nd7 23. Nfg4 Nf8 24. c4 h5 25. c5 Ne4 26. Nf2 f6 27. Nf3 f5 28. Bb5 Bf6
+29. Bxa5 Nh7 30. Bb4 g5 31. Bxe8 Rdxe8 32. Ne5 gxf4 33. Qb5 Bxe5 34. dxe5 Qc6
+35. Nxe4 fxe4 36. Rxf4 Rhf8 37. Rbf1 Kc8 38. Rf7 Qxb5 39. axb5 Rxf7 40. Rxf7
+Nf8 41. c6 1-0
+
+[Event "DSB Kongress-03 Meisterturnier"]
+[Site "Nuremberg"]
+[Date "1883.??.??"]
+[Round "11"]
+[White "Von Bardeleben, Curt"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. g3 e6 3. Bg2 d5 4. e3 Nf6 5. b3 c6 6. Bb2 Bd6 7. Nf3 Ng4 8. c4 O-O
+9. Nc3 Nd7 10. Qe2 Ndf6 11. O-O Bd7 12. Nd2 Qe8 13. h3 Nh6 14. f4 Qg6 15. Kf2
+Rad8 16. c5 Bc7 17. Rg1 Kh8 18. Raf1 Be8 19. Bf3 Qf7 20. Ke1 b6 21. b4 bxc5 22.
+g4 Ne4 23. bxc5 Rb8 24. Nb3 Bd8 25. g5 Ng8 26. h4 Qb7 27. Qc2 Qb4 28. Rg2 a5
+29. Nc1 a4 30. Qxa4 Ba5 31. Qxb4 Rxb4 32. Ba1 Rb1 33. Kd1 Rxa1 34. Nxe4 dxe4
+35. Be2 Bd7 36. Bc4 Rb8 37. Bb3 Bb4 38. Kc2 Ba3 39. Rgg1 Bc8 40. Ne2 Rxf1 41.
+Rxf1 Ne7 42. Nc3 Ba6 43. Re1 Nd5 44. Nxd5 Bd3+ 45. Kd1 exd5 46. Rh1 Kg8 47. h5
+Kf7 48. Rg1 Bb4 49. g6+ hxg6 50. Rxg6 Rh8 51. Rg5 g6 52. hxg6+ Kg7 53. Rg1 Rh2
+54. Kc1 Bd2+ 0-1
+
+[Event "DSB Kongress-03 Meisterturnier"]
+[Site "Nuremberg"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Bird, Henry Edward"]
+[Black "Hruby, Vincenz"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. Nf3 c5 3. e3 a6 4. Bd3 Nf6 5. O-O Nc6 6. Nc3 e6 7. b3 Be7 8. Bb2 b6
+9. Ne5 Bb7 10. Qf3 Qc7 11. Qg3 Rg8 12. Nd1 Nb4 13. a3 Nxd3 14. cxd3 Nd7 15. Nf2
+Nxe5 16. fxe5 O-O-O 17. Rac1 Kb8 18. b4 Qd7 19. bxc5 bxc5 20. Rb1 d4 21. exd4
+cxd4 22. Ne4 Qd5 23. Rxf7 Qa2 24. Rbf1 Bxe4 25. dxe4 Bc5 26. Qd3 Rgf8 27. Rxf8
+Rxf8 28. Rxf8+ Bxf8 29. Qxd4 Bc5 30. Qxc5 Qxb2 31. Qb4+ Qxb4 32. axb4 Kb7 33.
+d4 Kc6 34. Kf2 g5 35. g4 h6 36. Ke3 1-0
+
+[Event "DSB Kongress-03 Meisterturnier"]
+[Site "Nuremberg"]
+[Date "1883.??.??"]
+[Round "18"]
+[White "Bird, Henry Edward"]
+[Black "Riemann, Fritz"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. e3 c5 3. Nf3 Nc6 4. Bb5 Qb6 5. c4 dxc4 6. Bxc4 e6 7. Nc3 Nf6 8. O-O
+a6 9. b3 Qc7 10. Bb2 b5 11. Be2 Bb7 12. Qe1 Rd8 13. Rc1 Bd6 14. Qg3 Rg8 15.
+Nxb5 axb5 16. Bxf6 Ra8 17. Bxb5 Kf8 18. Be5 Rxa2 19. Rxc5 f6 20. Bxc6 fxe5 21.
+fxe5 Bxc5 22. Nd4+ Ke7 23. Qg5# 1-0
+
+[Event "Counties CA-15 Masters"]
+[Site "Hereford"]
+[Date "1885.??.??"]
+[Round "1"]
+[White "Owen, John"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. Nf3 f5 2. d4 Nf6 3. e3 b6 4. Be2 e6 5. O-O Bb7 6. Nbd2 Be7 7. Ne1 O-O 8. Nd3
+Qe8 9. Bf3 Ne4 10. Bh5 g6 11. Be2 Nc6 12. f3 Nf6 13. c3 d5 14. b3 Bd6 15. f4
+Ne4 16. Bb2 Nd8 17. Ne5 Qe7 18. Rf3 c5 19. Rh3 Bxe5 20. dxe5 Nc6 21. Nf3 Rad8
+22. Qf1 Rf7 23. Rd1 Rg7 24. Bd3 g5 25. Bxe4 g4 26. Rh6 fxe4 27. Ng5 Bc8 28. Qf2
+Rf8 29. Qh4 Rf5 30. Qxg4 Nxe5 31. Qe2 c4 32. Kh1 Nd3 33. g4 Rfxg5 34. fxg5 Qxg5
+35. Rh3 Nxb2 36. Rg1 Nd3 37. Rh5 Qg6 38. h4 e5 39. Rg5 Qh6 40. Rh5 Qe6 41. Kh2
+Bd7 42. Rg3 Be8 43. Rf5 Bg6 44. Qg2 Bxf5 45. gxf5 Qf6 46. bxc4 Rxg3 47. Qxg3+
+Qg7 48. Qh3 dxc4 49. f6 Qxf6 50. Qg2+ Qg6 0-1
+
+[Event "British CA Congress-04 Masters"]
+[Site "Bradford/ Yorkshire"]
+[Date "1887.??.??"]
+[Round "2"]
+[White "Bird, Henry Edward"]
+[Black "Weiss, Miksa"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. f4 exf4 3. Be2 f5 4. e5 d6 5. Nf3 dxe5 6. Nxe5 Qh4+ 7. Kf1 Bd6 8.
+Nf3 Qf6 9. d4 Ne7 10. c4 c6 11. Nc3 Nd7 12. Bd2 Qh6 13. c5 Bc7 14. Qb3 Nf6 15.
+Bc4 Ne4 16. Re1 Nxd2+ 17. Nxd2 Kd8 18. Nf3 b5 19. Be6 b4 20. d5 bxc3 21. d6 Rb8
+22. dxe7+ Kxe7 23. Bd7+ Kd8 24. Qf7 Bxd7 25. Rd1 Kc8 26. Qxd7+ Kb7 27. Rd6 Qh5
+28. Qxc6+ Kc8 29. Qa6+ Rb7 30. c6 Bxd6 31. Qxb7+ Kd8 32. Qd7# 1-0
+
+[Event "Match LaskerEm-Bird +7-2=3"]
+[Site "Liverpool"]
+[Date "1890.??.??"]
+[Round "10"]
+[White "Lasker, Emanuel"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nf3 Nc6 5. O-O Be7 6. c4 d5 7. b3 O-O 8. Bb2
+Qe8 9. Nc3 Qh5 10. Ne5 Rd8 11. e3 Qh6 12. Qe2 a6 13. Rfd1 Ne4 14. Rac1 Nxe5 15.
+dxe5 Nxc3 16. Rxc3 c6 17. Rcd3 Bd7 18. Bc1 Qg6 19. e4 fxe4 20. Bxe4 Qf7 21. Rf3
+Qe8 22. Bb1 Kh8 23. Qc2 Qh5 24. Rf7 Bc5 25. Rf4 Rf8 26. Rf1 Be7 27. Be3 Rxf4
+28. Bxf4 Rf8 29. Qd1 Qh3 30. Bd3 Be8 31. Be2 g5 32. Bg4 Qh6 33. Be3 Qg6 34. Qb1
+Qg8 35. Qd1 c5 36. cxd5 exd5 37. f4 d4 38. Bc1 gxf4 39. Bxf4 b6 40. Be2 Bc6 0-1
+
+[Event "London consultation"]
+[Site "London"]
+[Date "1891.??.??"]
+[Round "?"]
+[White "Bird/Chapman,"]
+[Black "Blackburne/Lee,"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. d3 Be7 7. d6 Qxd6 8.
+Bxf7+ Kf8 9. Bh5 g6 10. Bf3 Kg7 11. Nc3 Bf5 12. O-O Rad8 13. Qe2 Nc6 14. Be3
+Nd4 15. Bxd4 exd4 16. Nb5 Qc5 17. b4 Qxb4 18. Nxc7 Rd7 19. Rab1 Qd6 20. Nce6+
+Bxe6 21. Nxe6+ Kf7 22. Ng5+ Kg7 23. Rxb7 h6 24. Rxd7 Qxd7 25. Rb1 Re8 26. Rb7
+Qd6 27. Qe6 Qa3 28. Qf7+ Kh8 29. Qxf6+ Bxf6 30. Rh7+ Kg8 31. Bd5+ Re6 32. Bxe6+
+Kf8 33. Rf7+ Ke8 1-0
+
+[Event "British CA Congress-06 Masters"]
+[Site "Manchester"]
+[Date "1890.??.??"]
+[Round "1"]
+[White "Gunsberg, Isidor"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 c5 2. Nc3 Nc6 3. Nf3 g6 4. d4 cxd4 5. Nxd4 Bg7 6. Be3 d6 7. Be2 Bd7 8.
+O-O Nf6 9. f4 h5 10. h3 h4 11. Qd2 Qa5 12. Rad1 Rc8 13. a3 Nh5 14. Bxh5 Rxh5
+15. b4 Qxa3 16. Ra1 Qxb4 17. Ra4 Qb6 18. Nd5 Qd8 19. Nxc6 bxc6 20. Nc3 Ra5 21.
+Rfa1 Rxa4 22. Rxa4 c5 23. Rxa7 Qb6 24. Ra3 Qb2 25. Rb3 Qa1+ 26. Nd1 Bc6 27. Bf2
+Bxe4 28. Re3 f5 29. Re1 Qa4 30. Bxh4 Qd4+ 31. Qxd4 cxd4 32. Nf2 d5 0-1
+
+[Event "British CA Congress-06 Masters"]
+[Site "Manchester"]
+[Date "1890.??.??"]
+[Round "10"]
+[White "Blackburne, Joseph Henry"]
+[Black "Bird, Henry Edward"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. d4 f5 2. g3 Nf6 3. Bg2 e6 4. Nh3 d5 5. O-O Be7 6. Nd2 O-O 7. c3 Qe8 8. Re1
+c5 9. e3 Nc6 10. f3 b6 11. Nf2 Bb7 12. Nb3 Nd8 13. dxc5 bxc5 14. e4 fxe4 15.
+fxe4 Rc8 16. exd5 Bxd5 17. Bxd5 Nxd5 18. Nd2 Qf7 19. Nde4 Nb7 20. Nd3 c4 21.
+Nf4 Nc5 22. Nxc5 Bxc5+ 23. Kg2 Qb7 24. Kh3 Rf6 25. Re5 Rd8 26. Nxd5 Rxd5 27.
+Rxd5 exd5 28. Bf4 Bd6 29. Be3 Qf7 30. Kg2 Qe6 31. Qd4 Qf5 32. Rd1 Qf3+ 33. Kg1
+Bc5 0-1
+
+[Event "British CA Congress-06 Masters"]
+[Site "Manchester"]
+[Date "1890.??.??"]
+[Round "13"]
+[White "Bird, Henry Edward"]
+[Black "Tarrasch, Siegbert"]
+[Result "1/2-1/2"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 d5 2. e3 e6 3. Nf3 Nf6 4. b3 Be7 5. Bb2 a6 6. Be2 c5 7. O-O Nc6 8. Ne5
+Qc7 9. d3 O-O 10. Nd2 Nd7 11. Ndf3 f6 12. Nxc6 Qxc6 13. Qe1 b5 14. a4 Bb7 15.
+Qg3 Nb6 16. axb5 axb5 17. Nh4 c4 18. Bg4 Bc8 19. bxc4 bxc4 20. Bd4 Bd7 21. Be2
+Bc5 22. Rxa8 Nxa8 23. dxc4 Bxd4 24. exd4 dxc4 25. f5 Qe4 26. Qg4 Qe3+ 27. Kh1
+Nb6 28. Bf3 exf5 29. Nxf5 Bxf5 30. Qxf5 Re8 31. Qb5 Re6 32. Bd5 Nxd5 33. Qxd5
+Qe2 34. Rg1 g6 35. h3 Kg7 36. Rb1 Re7 37. Rb7 1/2-1/2
+
+[Event "London game"]
+[Site "London"]
+[Date "1892.??.??"]
+[Round "?"]
+[White "Muller,O/Van Vliet,L,"]
+[Black "Bird,H/Champman,H,"]
+[Result "0-1"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Bc5 6. O-O d6 7. d4 exd4 8.
+cxd4 Bb6 9. Nc3 Bg4 10. Bb5 Kf8 11. Be3 h5 12. a4 Bxf3 13. gxf3 Nge7 14. f4 a5
+15. Qd2 d5 16. e5 Nf5 17. Ne2 Nh4 18. f3 Nf5 19. Kh1 h4 20. Bxc6 Ng3+ 21. hxg3
+hxg3+ 22. Kg1 Rh1+ 23. Kg2 Rh2+ 24. Kg1 Qh4 0-1
+
+[Event "Chess Novelties source evidence"]
+[Site "?"]
+[Date "1893.11.24"]
+[Round "?"]
+[White "Evelyn / Bird"]
+[Black "Van Vliet / Muller"]
+[Result "1-0"]
+[Source "https://archive.org/download/india.history.resource.84752/84752.pdf"]
+[License "https://creativecommons.org/publicdomain/zero/1.0/"]
+[CatalogSource "Historical chess books: Henry Edward Bird, Chess Novelties (1895)"]
+[SourceNote "Played moves only. Algebraic transcription: https://classicchess.com/annotated/henry-edward-bird-chess-novelties-1895/"]
+
+1. f4 e5 2. fxe5 d6 3. exd6 Bxd6 4. Nf3 g5 5. c3 g4 6. Qa4+ Nc6 7. Nd4 Qh4+ 8.
+Kd1 Ne7 9. g3 Qh5 10. Bg2 Bd7 11. Nxc6 Nxc6 12. Qe4+ Be6 13. d4 O-O-O 14. Qc2
+f5 15. e3 Qf7 16. b3 Bd5 17. Rf1 Bxg2 18. Qxg2 Qg6 19. Qc2 Rhf8 20. Nd2 Be7 21.
+a4 Bg5 22. Nc4 h6 23. Qd3 Qe6 24. Kc2 Rf7 25. Ba3 a6 26. a5 Qd5 27. Rf2 Re8 28.
+Raf1 Re4 29. Bc5 h5 30. Re2 Rf6 31. b4 1-0
+
