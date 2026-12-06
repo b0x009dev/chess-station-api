@@ -6,26 +6,46 @@ const summaryColumns = `
 `;
 const gameColumns = `${summaryColumns}, pgn`;
 
-export async function findGames({ player, limit, offset }) {
-  const matchingGames = player ? 'MATERIALIZED' : 'NOT MATERIALIZED';
+export async function findGames({ player, white, black, event, yearFrom, yearTo, result, limit, offset }) {
+  const params = [limit, offset.toString()];
+  const conditions = [];
+  const bind = (value) => `$${params.push(value)}`;
+  const contains = (column, value) =>
+    `strpos(lower(${column} COLLATE "und-x-icu"), lower(${value}::text COLLATE "und-x-icu")) > 0`;
+
+  if (result) {
+    conditions.push(`result = ${bind(result)}`);
+  }
+  if (yearFrom || yearTo) {
+    conditions.push(`left(game_date, 4) COLLATE "C" BETWEEN ${bind(yearFrom ?? '0001')} AND ${bind(yearTo ?? '9999')}`);
+  }
+  for (const [column, fragment] of Object.entries({ white, black, event })) {
+    if (fragment) {
+      conditions.push(contains(column, bind(fragment)));
+    }
+  }
+  if (player) {
+    const fragment = bind(player);
+    conditions.push(`(${contains('white', fragment)} OR ${contains('black', fragment)})`);
+  }
+  const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+  const materialization = conditions.length ? 'MATERIALIZED' : 'NOT MATERIALIZED';
   const { rows } = await pool.query(
-    `WITH matching_games AS ${matchingGames} (
+    `WITH matching_games AS ${materialization} (
        SELECT ${summaryColumns}
        FROM games
-       WHERE $1 = ''
-          OR strpos(lower(white COLLATE "und-x-icu"), lower($1 COLLATE "und-x-icu")) > 0
-          OR strpos(lower(black COLLATE "und-x-icu"), lower($1 COLLATE "und-x-icu")) > 0
+       ${where}
      ),
      game_page AS (
        SELECT * FROM matching_games
        ORDER BY "createdAt" DESC, id DESC
-       LIMIT $2 OFFSET $3
+       LIMIT $1 OFFSET $2
      )
      SELECT game_page.*, totals.total
      FROM (SELECT count(*)::integer AS total FROM matching_games) AS totals
      LEFT JOIN game_page ON TRUE
      ORDER BY game_page."createdAt" DESC, game_page.id DESC`,
-    [player, limit, offset.toString()],
+    params,
   );
 
   const { total } = rows[0];

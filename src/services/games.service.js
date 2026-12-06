@@ -91,6 +91,23 @@ function validatePositiveInteger(value, field, max) {
   return number;
 }
 
+function searchText(value, field) {
+  if (typeof value !== 'string' || value.includes('\0') || !value.isWellFormed()) {
+    throw validationError(`Параметр ${field} должен быть строкой без недопустимых символов`);
+  }
+  return value.trim();
+}
+
+function searchYear(value, field) {
+  if (value === undefined) {
+    return undefined;
+  }
+  if (typeof value !== 'string' || !/^[0-9]{1,4}$/.test(value)) {
+    throw validationError(`Параметр ${field} должен быть целым числом от 1 до 9999`);
+  }
+  return String(validatePositiveInteger(value, field, 9999)).padStart(4, '0');
+}
+
 function requireGame(game) {
   if (!game) {
     throw new ApiError(404, 'GAME_NOT_FOUND', 'Партия не найдена');
@@ -98,16 +115,28 @@ function requireGame(game) {
   return game;
 }
 
-export async function getGames({ player = '', page = '1', limit = '20' }) {
-  if (typeof player !== 'string' || player.includes('\0') || !player.isWellFormed()) {
-    throw validationError('Параметр player должен быть строкой без недопустимых символов');
+export async function getGames(query) {
+  const { page = '1', limit = '20', result } = query;
+  const filters = Object.fromEntries(['player', 'white', 'black', 'event'].map((field) => [
+    field, searchText(query[field] ?? '', field),
+  ]));
+  const yearFrom = searchYear(query.yearFrom, 'yearFrom');
+  const yearTo = searchYear(query.yearTo, 'yearTo');
+  if (yearFrom && yearTo && yearFrom > yearTo) {
+    throw validationError('Начальный год не может быть позже конечного');
+  }
+  if (result !== undefined && !results.includes(result)) {
+    throw validationError('Параметр result должен содержать 1-0, 0-1, 1/2-1/2 или *');
   }
 
   const pageNumber = validatePositiveInteger(page, 'page', Number.MAX_SAFE_INTEGER);
   const pageSize = validatePositiveInteger(limit, 'limit', 100);
   const offset = (BigInt(pageNumber) - 1n) * BigInt(pageSize);
   const { items, total } = await gamesRepository.findGames({
-    player: player.trim(),
+    ...filters,
+    yearFrom,
+    yearTo,
+    result,
     limit: pageSize,
     offset,
   });
