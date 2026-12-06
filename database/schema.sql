@@ -21,4 +21,22 @@ CREATE INDEX IF NOT EXISTS games_date_desc_id_idx
 CREATE INDEX IF NOT EXISTS games_date_asc_id_idx
   ON games ((CASE WHEN left(game_date, 4) <> '????' THEN replace(game_date, '?', ':') END) COLLATE "C" ASC NULLS LAST, id DESC);
 
+CREATE INDEX IF NOT EXISTS games_white_asc_id_idx
+  ON games (lower(NULLIF(NULLIF(btrim(white), ''), '?') COLLATE "und-x-icu") ASC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_white_desc_id_idx
+  ON games (lower(NULLIF(NULLIF(btrim(white), ''), '?') COLLATE "und-x-icu") DESC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_black_asc_id_idx
+  ON games (lower(NULLIF(NULLIF(btrim(black), ''), '?') COLLATE "und-x-icu") ASC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_black_desc_id_idx
+  ON games (lower(NULLIF(NULLIF(btrim(black), ''), '?') COLLATE "und-x-icu") DESC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_event_asc_id_idx
+  ON games (lower(NULLIF(NULLIF(btrim(event), ''), '?') COLLATE "und-x-icu") ASC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_event_desc_id_idx
+  ON games (lower(NULLIF(NULLIF(btrim(event), ''), '?') COLLATE "und-x-icu") DESC NULLS LAST, id DESC);
+
 COMMIT;

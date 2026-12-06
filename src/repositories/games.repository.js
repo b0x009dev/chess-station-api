@@ -6,10 +6,20 @@ const summaryColumns = `
 `;
 const gameColumns = `${summaryColumns}, pgn`;
 
-const gameOrder = {
+const textOrder = (column, direction) =>
+  `lower(NULLIF(NULLIF(btrim(${column}), ''), '?') COLLATE "und-x-icu") ${direction} NULLS LAST, id DESC`;
+
+export const gameOrder = {
   added: '"createdAt" DESC, id DESC',
+  'added-asc': '"createdAt" ASC, id ASC',
   'date-desc': `(CASE WHEN left(date, 4) <> '????' THEN replace(date, '?', '/') END) COLLATE "C" DESC NULLS LAST, id DESC`,
   'date-asc': `(CASE WHEN left(date, 4) <> '????' THEN replace(date, '?', ':') END) COLLATE "C" ASC NULLS LAST, id DESC`,
+  'white-asc': textOrder('white', 'ASC'),
+  'white-desc': textOrder('white', 'DESC'),
+  'black-asc': textOrder('black', 'ASC'),
+  'black-desc': textOrder('black', 'DESC'),
+  'event-asc': textOrder('event', 'ASC'),
+  'event-desc': textOrder('event', 'DESC'),
 };
 
 export async function findGames({ player, white, black, event, yearFrom, yearTo, result, sort, limit, offset }) {

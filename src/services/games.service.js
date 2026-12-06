@@ -117,8 +117,8 @@ function requireGame(game) {
 
 export async function getGames(query) {
   const { page = '1', limit = '20', result, sort = 'added' } = query;
-  if (!['added', 'date-desc', 'date-asc'].includes(sort)) {
-    throw validationError('Параметр sort должен содержать added, date-desc или date-asc');
+  if (typeof sort !== 'string' || !Object.hasOwn(gamesRepository.gameOrder, sort)) {
+    throw validationError('Недопустимое значение параметра sort');
   }
   const filters = Object.fromEntries(['player', 'white', 'black', 'event'].map((field) => [
     field, searchText(query[field] ?? '', field),
