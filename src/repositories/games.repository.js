@@ -44,6 +44,12 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
     const fragment = bind(player);
     conditions.push(`(${contains('white', fragment)} OR ${contains('black', fragment)})`);
   }
+  for (const fragment of new Set([player, white, black, event])) {
+    if (fragment && /[\p{L}\p{N}]{3}/u.test(fragment)) {
+      const pattern = bind(`%${fragment.replace(/[\\%_]/g, '\\$&')}%`);
+      conditions.push(`lower((white || chr(9) || black || chr(9) || event) COLLATE "und-x-icu") LIKE lower(${pattern}::text COLLATE "und-x-icu")`);
+    }
+  }
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const materialization = conditions.length ? 'MATERIALIZED' : 'NOT MATERIALIZED';
   const order = gameOrder[sort];
@@ -71,6 +77,19 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
     delete item.total;
   }
   return { items, total };
+}
+
+export async function findSuggestions(fields, prefix) {
+  const { rows } = await pool.query(
+    `SELECT (array_agg(value ORDER BY occurrences DESC, value))[1] AS value
+     FROM game_suggestions
+     WHERE field = ANY($1::text[]) AND search_key ^@ (lower($2::text COLLATE "und-x-icu") COLLATE "C")
+     GROUP BY search_key
+     ORDER BY (search_key = (lower($2::text COLLATE "und-x-icu") COLLATE "C")) DESC, sum(occurrences) DESC, search_key
+     LIMIT 8`,
+    [fields, prefix],
+  );
+  return rows.map(({ value }) => value);
 }
 
 export async function createGame({ pgn, white, black, event, date, result }) {

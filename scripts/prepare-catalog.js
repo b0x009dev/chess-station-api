@@ -7,6 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { createInterface } from 'node:readline';
 import { finished } from 'node:stream/promises';
+import { eventName, playerName } from '../src/utils/game-metadata.js';
 
 const header = /^\[([a-zA-Z]+) "(.*)"\]$/;
 const datePattern = /^(?:[0-9]{4}|\?{4})\.(?:[0-9]{2}|\?{2})\.(?:[0-9]{2}|\?{2})$/;
@@ -57,15 +58,15 @@ function catalogGame(tags, moves, curated) {
   if (!result || tags.Result !== result || FEN || SetUp || (Variant && Variant !== 'Standard')) {
     return null;
   }
-  const event = pgnText(tags.Event);
+  const event = eventName(pgnText(tags.Event));
   if (!curated && (
     tags.WhiteTitle === 'BOT' || tags.BlackTitle === 'BOT' ||
     /\b(?:tcec|computer chess|engine tournament|titled arena|online|internet)\b/i.test(event)
   )) {
     return null;
   }
-  const white = pgnText(tags.White);
-  const black = pgnText(tags.Black);
+  const white = playerName(pgnText(tags.White));
+  const black = playerName(pgnText(tags.Black));
   const date = datePattern.test(tags.Date) ? tags.Date : '????.??.??';
   const source = curated ? tags : broadcast;
   const broadcastUrl = tags.GameURL || tags.BroadcastURL;
@@ -81,9 +82,9 @@ function catalogGame(tags, moves, curated) {
   const pgn = `${headers}\n\n${moves}\n`;
   if (Buffer.byteLength(pgn) > 128 * 1024) return null;
 
-  const players = [white, black].map((name) => surname(name) || fold(name));
+  const players = [white, black].map(fold);
   const movesKey = moves.replace(/\d+\.\s*/g, '');
-  const key = createHash('sha256').update([...players, date.slice(0, 4), movesKey].join('\0')).digest('base64url');
+  const key = createHash('sha256').update([...players, date, fold(event), pgnTags.Round, movesKey].join('\0')).digest('base64url');
   return {
     rank: priority(tags, white, black, event, curated), key,
     source: pgnTags.CatalogSource, row: [pgn, white, black, event, date, result],

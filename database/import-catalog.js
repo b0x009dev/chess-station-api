@@ -19,7 +19,9 @@ BEGIN
     RAISE EXCEPTION 'Импорт выполняется только в пустую таблицу games';
   END IF;
 END $$;
+ALTER TABLE games DISABLE TRIGGER games_update_suggestions;
 \\copy games (id, pgn, white, black, event, game_date, result) FROM '${path}' WITH (FORMAT csv, ENCODING 'UTF8')
+ALTER TABLE games ENABLE TRIGGER games_update_suggestions;
 DO $$
 DECLARE
   last_id bigint;
@@ -32,12 +34,20 @@ BEGIN
   END IF;
   EXECUTE format('ALTER TABLE games ALTER COLUMN id RESTART WITH %s', last_id + 1);
 END $$;
+SELECT rebuild_game_suggestions();
 ANALYZE games;
 `;
 
-execFileSync('psql', [
-  '--no-psqlrc', '--no-password', '--single-transaction', '--set', 'ON_ERROR_STOP=1',
+const connection = [
+  '--no-psqlrc', '--no-password', '--set', 'ON_ERROR_STOP=1',
   '--host', process.env.PGHOST || '127.0.0.1', '--port', process.env.PGPORT || '5432',
   '--username', process.env.PGUSER || 'chess_station',
-  '--dbname', database, '--file', '-',
-], { input: sql, stdio: ['pipe', 'inherit', 'inherit'] });
+  '--dbname', database,
+];
+
+execFileSync('psql', [...connection, '--single-transaction', '--file', '-'], { input: sql, stdio: ['pipe', 'inherit', 'inherit'] });
+try {
+  execFileSync('psql', [...connection, '--command', 'VACUUM (ANALYZE) game_suggestions;'], { stdio: 'inherit' });
+} catch {
+  console.warn('Каталог импортирован. Обслуживание справочника подсказок завершилось ошибкой.');
+}

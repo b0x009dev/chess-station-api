@@ -5,6 +5,10 @@ export async function getGames(req, res) {
   res.json(games);
 }
 
+export async function getSuggestions(req, res) {
+  res.json(await gamesService.getSuggestions(req.query));
+}
+
 export async function createGame(req, res) {
   const game = await gamesService.createGame(req.body);
   res.status(201).json(game);

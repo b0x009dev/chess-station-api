@@ -139,6 +139,48 @@ paths:
           $ref: '#/components/responses/TooManyRequests'
         '500':
           $ref: '#/components/responses/InternalError'
+  /games/suggestions:
+    get:
+      summary: Получить подсказки для поиска
+      description: |
+        Поиск по началу имени или названия без учёта регистра. Точное совпадение идёт первым,
+        остальные значения расположены по частоте в каталоге, затем по ключу поиска.
+      parameters:
+        - name: field
+          in: query
+          required: true
+          description: Поле поиска. Значение player объединяет имена белых и чёрных.
+          schema:
+            type: string
+            enum: [player, white, black, event]
+        - name: q
+          in: query
+          required: true
+          description: Начало имени или названия. Краевые пробелы не учитываются.
+          schema:
+            type: string
+            minLength: 2
+            maxLength: 255
+      responses:
+        '200':
+          description: До восьми уникальных подсказок
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    maxItems: 8
+                    items:
+                      type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '500':
+          $ref: '#/components/responses/InternalError'
   /games/{id}:
     parameters:
       - name: id

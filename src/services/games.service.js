@@ -1,6 +1,7 @@
 import { Buffer } from 'node:buffer';
 import * as gamesRepository from '../repositories/games.repository.js';
 import { ApiError } from '../utils/api-error.js';
+import { eventName, playerName } from '../utils/game-metadata.js';
 
 const maxPgnBytes = 128 * 1024;
 const maxMetadataLength = 255;
@@ -75,9 +76,9 @@ function validateGameInput(input) {
 
   return {
     pgn,
-    white: tags.get('White') ?? '?',
-    black: tags.get('Black') ?? '?',
-    event: tags.get('Event') ?? '?',
+    white: playerName(tags.get('White') ?? '?'),
+    black: playerName(tags.get('Black') ?? '?'),
+    event: eventName(tags.get('Event') ?? '?'),
     date,
     result,
   };
@@ -145,6 +146,18 @@ export async function getGames(query) {
     offset,
   });
   return { items, total, page: pageNumber, limit: pageSize };
+}
+
+export async function getSuggestions({ field, q }) {
+  if (!['player', 'white', 'black', 'event'].includes(field)) {
+    throw validationError('Недопустимое поле для подсказок');
+  }
+  const prefix = searchText(q, 'q');
+  const length = Array.from(prefix).length;
+  if (length < 2 || length > maxMetadataLength) {
+    throw validationError(`Для подсказок требуется от 2 до ${maxMetadataLength} символов`);
+  }
+  return { items: await gamesRepository.findSuggestions(field === 'player' ? ['white', 'black'] : [field], prefix) };
 }
 
 export async function createGame(input) {

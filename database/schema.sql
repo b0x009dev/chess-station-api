@@ -1,5 +1,7 @@
 BEGIN;
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 CREATE TABLE IF NOT EXISTS games (
   id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   pgn text NOT NULL,
@@ -38,5 +40,88 @@ CREATE INDEX IF NOT EXISTS games_event_asc_id_idx
 
 CREATE INDEX IF NOT EXISTS games_event_desc_id_idx
   ON games (lower(NULLIF(NULLIF(btrim(event), ''), '?') COLLATE "und-x-icu") DESC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_search_trgm_idx
+  ON games USING gin (lower((white || chr(9) || black || chr(9) || event) COLLATE "und-x-icu") gin_trgm_ops);
+
+CREATE TABLE IF NOT EXISTS game_suggestions (
+  field text NOT NULL CHECK (field IN ('white', 'black', 'event')),
+  value text COLLATE "C" NOT NULL,
+  search_key text COLLATE "C" GENERATED ALWAYS AS (lower(value COLLATE "und-x-icu")) STORED,
+  occurrences bigint NOT NULL CHECK (occurrences >= 0),
+  PRIMARY KEY (field, value)
+);
+
+CREATE INDEX IF NOT EXISTS game_suggestions_prefix_idx
+  ON game_suggestions (field, search_key, value) INCLUDE (occurrences);
+
+CREATE OR REPLACE FUNCTION rebuild_game_suggestions() RETURNS void
+LANGUAGE sql AS $$
+  LOCK TABLE games IN SHARE MODE;
+  TRUNCATE game_suggestions;
+  INSERT INTO game_suggestions (field, value, occurrences)
+  SELECT field, value, count(*)
+  FROM games
+  CROSS JOIN LATERAL (VALUES
+    ('white', btrim(white) COLLATE "C"),
+    ('black', btrim(black) COLLATE "C"),
+    ('event', btrim(event) COLLATE "C")
+  ) AS entries(field, value)
+  WHERE value NOT IN ('', '?')
+  GROUP BY field, value;
+$$;
+
+CREATE OR REPLACE FUNCTION update_game_suggestions() RETURNS trigger
+LANGUAGE plpgsql AS $$
+DECLARE
+  entry record;
+  remaining bigint;
+BEGIN
+  FOR entry IN
+    SELECT field, value, sum(delta) AS delta
+    FROM (VALUES
+      ('white', btrim(OLD.white) COLLATE "C", -1),
+      ('black', btrim(OLD.black) COLLATE "C", -1),
+      ('event', btrim(OLD.event) COLLATE "C", -1),
+      ('white', btrim(NEW.white) COLLATE "C", 1),
+      ('black', btrim(NEW.black) COLLATE "C", 1),
+      ('event', btrim(NEW.event) COLLATE "C", 1)
+    ) AS entries(field, value, delta)
+    WHERE value NOT IN ('', '?')
+    GROUP BY field, value
+    HAVING sum(delta) <> 0
+    ORDER BY field, value
+  LOOP
+    IF entry.delta > 0 THEN
+      INSERT INTO game_suggestions (field, value, occurrences)
+      VALUES (entry.field, entry.value, entry.delta)
+      ON CONFLICT (field, value) DO UPDATE
+        SET occurrences = game_suggestions.occurrences + EXCLUDED.occurrences;
+    ELSE
+      UPDATE game_suggestions
+      SET occurrences = occurrences + entry.delta
+      WHERE field = entry.field AND value = entry.value
+      RETURNING occurrences INTO remaining;
+
+      IF remaining = 0 THEN
+        DELETE FROM game_suggestions WHERE field = entry.field AND value = entry.value;
+      END IF;
+    END IF;
+  END LOOP;
+  RETURN NULL;
+END;
+$$;
+
+CREATE OR REPLACE TRIGGER games_update_suggestions
+  AFTER INSERT OR UPDATE OF white, black, event OR DELETE ON games
+  FOR EACH ROW EXECUTE FUNCTION update_game_suggestions();
+
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM game_suggestions) THEN
+    PERFORM rebuild_game_suggestions();
+  END IF;
+END;
+$$;
 
 COMMIT;

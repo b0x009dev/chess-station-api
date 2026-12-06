@@ -6,6 +6,10 @@ import { request } from './api.js';
 const marker = randomUUID();
 const createdIds = new Set();
 
+function suggestions(field, q) {
+  return request(`/games/suggestions?${new URLSearchParams({ field, q })}`, 200);
+}
+
 async function createGame(white, black) {
   const pgn = `[White "${white}"]\n[Black "${black}"]\n\n1. e4 e5 *`;
   const game = await request('/games', 201, 'POST', { pgn });
@@ -19,6 +23,9 @@ async function createGame(white, black) {
 try {
   const first = await createGame(`Ласкер %_${marker}`, 'Рубинштейн');
   const second = await createGame('Капабланка', `Алехин ${marker}`);
+  assert.deepEqual(await suggestions('player', first.white.toUpperCase()), { items: [first.white] });
+  assert.deepEqual(await suggestions('black', first.white), { items: [] });
+  assert.deepEqual(await suggestions('black', second.black), { items: [second.black] });
   const gamePath = `/games/${first.id}`;
   assert.deepEqual(await request(gamePath, 200), first, 'Сохранённая партия отличается от созданной');
 
@@ -42,10 +49,12 @@ try {
 
   const unchanged = await request(gamePath, 200, 'PUT', { pgn: first.pgn });
   assert.deepEqual(unchanged, first, 'Повторный PUT с тем же PGN изменил партию');
-  const pgn = `[Event "Проверка API"]\n${first.pgn}`;
+  const event = `Проверка API ${marker}`;
+  const pgn = `[Event "${event}"]\n${first.pgn}`;
   const updated = await request(gamePath, 200, 'PUT', { pgn });
   assert.equal(updated.pgn, pgn, 'Новый PGN не сохранён');
-  assert.equal(updated.event, 'Проверка API', 'Событие не обновилось');
+  assert.equal(updated.event, event, 'Событие не обновилось');
+  assert.deepEqual(await suggestions('event', event), { items: [event] });
   assert.equal(updated.createdAt, first.createdAt, 'Время создания изменилось');
   assert(updated.updatedAt > first.updatedAt, 'Время обновления не изменилось');
 
@@ -55,6 +64,8 @@ try {
 
   await request(gamePath, 204, 'DELETE');
   createdIds.delete(first.id);
+  assert.deepEqual(await suggestions('white', first.white), { items: [] });
+  assert.deepEqual(await suggestions('event', event), { items: [] });
   const missing = await request(gamePath, 404);
   assert.equal(missing.code, 'GAME_NOT_FOUND');
 } catch (error) {
