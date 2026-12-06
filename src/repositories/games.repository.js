@@ -6,7 +6,13 @@ const summaryColumns = `
 `;
 const gameColumns = `${summaryColumns}, pgn`;
 
-export async function findGames({ player, white, black, event, yearFrom, yearTo, result, limit, offset }) {
+const gameOrder = {
+  added: '"createdAt" DESC, id DESC',
+  'date-desc': `(CASE WHEN left(date, 4) <> '????' THEN replace(date, '?', '/') END) COLLATE "C" DESC NULLS LAST, id DESC`,
+  'date-asc': `(CASE WHEN left(date, 4) <> '????' THEN replace(date, '?', ':') END) COLLATE "C" ASC NULLS LAST, id DESC`,
+};
+
+export async function findGames({ player, white, black, event, yearFrom, yearTo, result, sort, limit, offset }) {
   const params = [limit, offset.toString()];
   const conditions = [];
   const bind = (value) => `$${params.push(value)}`;
@@ -30,6 +36,7 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
   }
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
   const materialization = conditions.length ? 'MATERIALIZED' : 'NOT MATERIALIZED';
+  const order = gameOrder[sort];
   const { rows } = await pool.query(
     `WITH matching_games AS ${materialization} (
        SELECT ${summaryColumns}
@@ -38,13 +45,13 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
      ),
      game_page AS (
        SELECT * FROM matching_games
-       ORDER BY "createdAt" DESC, id DESC
+       ORDER BY ${order}
        LIMIT $1 OFFSET $2
      )
      SELECT game_page.*, totals.total
      FROM (SELECT count(*)::integer AS total FROM matching_games) AS totals
      LEFT JOIN game_page ON TRUE
-     ORDER BY game_page."createdAt" DESC, game_page.id DESC`,
+     ORDER BY ${order}`,
     params,
   );
 

@@ -116,7 +116,10 @@ function requireGame(game) {
 }
 
 export async function getGames(query) {
-  const { page = '1', limit = '20', result } = query;
+  const { page = '1', limit = '20', result, sort = 'added' } = query;
+  if (!['added', 'date-desc', 'date-asc'].includes(sort)) {
+    throw validationError('Параметр sort должен содержать added, date-desc или date-asc');
+  }
   const filters = Object.fromEntries(['player', 'white', 'black', 'event'].map((field) => [
     field, searchText(query[field] ?? '', field),
   ]));
@@ -137,6 +140,7 @@ export async function getGames(query) {
     yearFrom,
     yearTo,
     result,
+    sort,
     limit: pageSize,
     offset,
   });

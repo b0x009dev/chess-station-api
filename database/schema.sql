@@ -15,4 +15,10 @@ CREATE TABLE IF NOT EXISTS games (
 CREATE INDEX IF NOT EXISTS games_created_at_id_idx
   ON games (created_at DESC, id DESC);
 
+CREATE INDEX IF NOT EXISTS games_date_desc_id_idx
+  ON games ((CASE WHEN left(game_date, 4) <> '????' THEN replace(game_date, '?', '/') END) COLLATE "C" DESC NULLS LAST, id DESC);
+
+CREATE INDEX IF NOT EXISTS games_date_asc_id_idx
+  ON games ((CASE WHEN left(game_date, 4) <> '????' THEN replace(game_date, '?', ':') END) COLLATE "C" ASC NULLS LAST, id DESC);
+
 COMMIT;
