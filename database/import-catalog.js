@@ -33,6 +33,7 @@ BEGIN
     RAISE EXCEPTION 'Файл должен содержать партии с последовательными идентификаторами от 1';
   END IF;
   EXECUTE format('ALTER TABLE games ALTER COLUMN id RESTART WITH %s', last_id + 1);
+  UPDATE catalog_size SET total = row_count WHERE singleton;
 END $$;
 SELECT rebuild_game_suggestions();
 ANALYZE games;

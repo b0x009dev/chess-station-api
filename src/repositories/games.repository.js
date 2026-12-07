@@ -44,29 +44,36 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
     const fragment = bind(player);
     conditions.push(`(${contains('white', fragment)} OR ${contains('black', fragment)})`);
   }
-  for (const fragment of new Set([player, white, black, event])) {
+  const fragments = new Set([player, white, black, event]);
+  let usesTrigrams = false;
+  for (const fragment of fragments) {
     if (fragment && /[\p{L}\p{N}]{3}/u.test(fragment)) {
+      usesTrigrams = true;
       const pattern = bind(`%${fragment.replace(/[\\%_]/g, '\\$&')}%`);
       conditions.push(`lower((white || chr(9) || black || chr(9) || event) COLLATE "und-x-icu") LIKE lower(${pattern}::text COLLATE "und-x-icu")`);
     }
   }
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
-  const materialization = conditions.length ? 'MATERIALIZED' : 'NOT MATERIALIZED';
+  const shortSearch = !usesTrigrams && Array.from(fragments).some((fragment) => fragment && Array.from(fragment).length <= 2);
+  const materialization = conditions.length && !shortSearch ? 'MATERIALIZED' : 'NOT MATERIALIZED';
+  const count = conditions.length
+    ? 'SELECT count(*)::integer AS total FROM matching_games'
+    : 'SELECT total FROM catalog_size';
   const order = gameOrder[sort];
   const { rows } = await pool.query(
     `WITH matching_games AS ${materialization} (
        SELECT ${summaryColumns}
        FROM games
        ${where}
-     ),
-     game_page AS (
-       SELECT * FROM matching_games
-       ORDER BY ${order}
-       LIMIT $1 OFFSET $2
      )
      SELECT game_page.*, totals.total
-     FROM (SELECT count(*)::integer AS total FROM matching_games) AS totals
-     LEFT JOIN game_page ON TRUE
+     FROM (${count}) AS totals
+     LEFT JOIN LATERAL (
+       SELECT * FROM matching_games
+       WHERE $2::bigint < totals.total
+       ORDER BY ${order}
+       LIMIT $1 OFFSET $2
+     ) AS game_page ON TRUE
      ORDER BY ${order}`,
     params,
   );
