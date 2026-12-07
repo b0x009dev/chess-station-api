@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { createInterface } from 'node:readline';
 import { finished } from 'node:stream/promises';
-import { eventName, playerName } from '../src/utils/game-metadata.js';
+import { gameNames } from '../src/utils/game-metadata.js';
 
 const header = /^\[([a-zA-Z]+) "(.*)"\]$/;
 const datePattern = /^(?:[0-9]{4}|\?{4})\.(?:[0-9]{2}|\?{2})\.(?:[0-9]{2}|\?{2})$/;
@@ -58,21 +58,25 @@ function catalogGame(tags, moves, curated) {
   if (!result || tags.Result !== result || FEN || SetUp || (Variant && Variant !== 'Standard')) {
     return null;
   }
-  const event = eventName(pgnText(tags.Event));
+  const pgnNames = { white: pgnText(tags.White), black: pgnText(tags.Black), event: pgnText(tags.Event) };
+  const broadcastUrl = tags.GameURL || tags.BroadcastURL;
+  const { white, black, event } = gameNames({
+    ...pgnNames,
+    whiteElo: tags.WhiteElo,
+    blackElo: tags.BlackElo,
+    broadcastUrl: broadcastUrl || tags.Site,
+  });
   if (!curated && (
     tags.WhiteTitle === 'BOT' || tags.BlackTitle === 'BOT' ||
     /\b(?:tcec|computer chess|engine tournament|titled arena|online|internet)\b/i.test(event)
   )) {
     return null;
   }
-  const white = playerName(pgnText(tags.White));
-  const black = playerName(pgnText(tags.Black));
   const date = datePattern.test(tags.Date) ? tags.Date : '????.??.??';
   const source = curated ? tags : broadcast;
-  const broadcastUrl = tags.GameURL || tags.BroadcastURL;
   const pgnTags = {
-    Event: event, Site: pgnText(tags.Site), Date: date, Round: pgnText(tags.Round),
-    White: white, Black: black, Result: result,
+    Event: pgnNames.event, Site: pgnText(tags.Site), Date: date, Round: pgnText(tags.Round),
+    White: pgnNames.white, Black: pgnNames.black, Result: result,
     Source: pgnText(source.Source), License: pgnText(source.License),
     CatalogSource: pgnText(source.CatalogSource), SourceNote: pgnText(source.SourceNote),
     ...(broadcastUrl && { BroadcastURL: pgnText(broadcastUrl) }),

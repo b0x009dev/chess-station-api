@@ -1,7 +1,7 @@
 import { Buffer } from 'node:buffer';
 import * as gamesRepository from '../repositories/games.repository.js';
 import { ApiError } from '../utils/api-error.js';
-import { eventName, playerName } from '../utils/game-metadata.js';
+import { gameNames } from '../utils/game-metadata.js';
 
 const maxPgnBytes = 128 * 1024;
 const maxMetadataLength = 255;
@@ -76,9 +76,14 @@ function validateGameInput(input) {
 
   return {
     pgn,
-    white: playerName(tags.get('White') ?? '?'),
-    black: playerName(tags.get('Black') ?? '?'),
-    event: eventName(tags.get('Event') ?? '?'),
+    ...gameNames({
+      white: tags.get('White') ?? '?',
+      black: tags.get('Black') ?? '?',
+      event: tags.get('Event') ?? '?',
+      whiteElo: tags.get('WhiteElo'),
+      blackElo: tags.get('BlackElo'),
+      broadcastUrl: tags.get('BroadcastURL') || tags.get('GameURL') || tags.get('Site'),
+    }),
     date,
     result,
   };
