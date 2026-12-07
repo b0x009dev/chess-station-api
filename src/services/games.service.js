@@ -2,12 +2,12 @@ import { Buffer } from 'node:buffer';
 import * as gamesRepository from '../repositories/games.repository.js';
 import { ApiError } from '../utils/api-error.js';
 import { gameNames } from '../utils/game-metadata.js';
+import { pgnDateError } from '../utils/pgn-date.js';
 
 const maxPgnBytes = 128 * 1024;
 const maxMetadataLength = 255;
 const maxGameId = 2147483647;
 const tagPattern = /^\[[ \t]*([A-Za-z]+)[ \t]+"([^"\\\p{Cc}]+)"[ \t]*\](?=$|\s|\[)/u;
-const datePattern = /^(?:[0-9]{4}|\?{4})\.(?:[0-9]{2}|\?{2})\.(?:[0-9]{2}|\?{2})$/;
 const results = ['1-0', '0-1', '1/2-1/2', '*'];
 
 function validationError(message, details) {
@@ -66,8 +66,9 @@ function validateGameInput(input) {
   }
 
   const date = tags.get('Date') ?? '????.??.??';
-  if (!datePattern.test(date)) {
-    throw validationError('Тег Date должен иметь формат YYYY.MM.DD');
+  const dateError = pgnDateError(date);
+  if (dateError) {
+    throw validationError('Некорректная дата партии в теге Date', [{ field: 'Date', message: dateError }]);
   }
   const result = tags.get('Result') ?? '*';
   if (!results.includes(result)) {

@@ -8,9 +8,9 @@ import process from 'node:process';
 import { createInterface } from 'node:readline';
 import { finished } from 'node:stream/promises';
 import { gameNames } from '../src/utils/game-metadata.js';
+import { pgnDateError } from '../src/utils/pgn-date.js';
 
 const header = /^\[([a-zA-Z]+) "(.*)"\]$/;
-const datePattern = /^(?:[0-9]{4}|\?{4})\.(?:[0-9]{2}|\?{2})\.(?:[0-9]{2}|\?{2})$/;
 const resultPattern = / (1-0|0-1|1\/2-1\/2)$/;
 const broadcast = {
   Source: 'https://database.lichess.org/#broadcasts',
@@ -72,7 +72,7 @@ function catalogGame(tags, moves, curated) {
   )) {
     return null;
   }
-  const date = datePattern.test(tags.Date) ? tags.Date : '????.??.??';
+  const date = pgnDateError(tags.Date ?? '') ? '????.??.??' : tags.Date;
   const source = curated ? tags : broadcast;
   const pgnTags = {
     Event: pgnNames.event, Site: pgnText(tags.Site), Date: date, Round: pgnText(tags.Round),

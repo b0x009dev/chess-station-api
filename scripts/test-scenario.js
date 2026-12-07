@@ -50,16 +50,20 @@ try {
   const unchanged = await request(gamePath, 200, 'PUT', { pgn: first.pgn });
   assert.deepEqual(unchanged, first, 'Повторный PUT с тем же PGN изменил партию');
   const event = `Проверка API ${marker}`;
-  const pgn = `[Event "${event}"]\n${first.pgn}`;
+  const pgn = `[Event "${event}"]\n[Date "????.02.29"]\n${first.pgn}`;
   const updated = await request(gamePath, 200, 'PUT', { pgn });
   assert.equal(updated.pgn, pgn, 'Новый PGN не сохранён');
   assert.equal(updated.event, event, 'Событие не обновилось');
+  assert.equal(updated.date, '????.02.29', 'Неполная дата не сохранилась');
   assert.deepEqual(await suggestions('event', event), { items: [event] });
   assert.equal(updated.createdAt, first.createdAt, 'Время создания изменилось');
   assert(updated.updatedAt > first.updatedAt, 'Время обновления не изменилось');
 
-  const invalid = await request(gamePath, 400, 'PUT', { pgn: '[Date "2026"]' });
-  assert.equal(invalid.code, 'VALIDATION_ERROR');
+  for (const date of ['2026', '0206.04.11', '2024.00.19', '2024.04.31', '2023.02.29']) {
+    const invalid = await request(gamePath, 400, 'PUT', { pgn: `[Date "${date}"]\n\n1. e4 *` });
+    assert.equal(invalid.code, 'VALIDATION_ERROR');
+    assert.equal(invalid.details[0].field, 'Date');
+  }
   assert.deepEqual(await request(gamePath, 200), updated, 'Некорректный PUT изменил партию');
 
   await request(gamePath, 204, 'DELETE');
