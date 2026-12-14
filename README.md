@@ -4,13 +4,14 @@ ChessStation is a chess database and analysis system for studying games and posi
 
 ChessStation API stores games in PostgreSQL. It preserves the full PGN and extracts the metadata needed to search, sort, and display records. The web client uses API v1 to access the demo catalog of approximately 4.7 million games.
 
+The ChessStation Web repository is available at the following address:
+
+[https://github.com/b0x009dev/chess-station-web](https://github.com/b0x009dev/chess-station-web)
+
 ## Demo
 
 - [ChessStation](http://201.34.159.85/chess-station/)
 - [Swagger UI](http://201.34.159.85/chess-station/api-docs/)
-- [ChessStation Web repository](https://github.com/b0x009dev/chess-station-web)
-
-The public API base URL is `http://201.34.159.85/chess-station/api/v1`.
 
 ## System design
 
@@ -62,7 +63,7 @@ Before resetting the sample, confirm that `PGDATABASE` points to the demo databa
 
 ## HTTP API
 
-The paths below are relative to `/api/v1`. The public deployment exposes the same routes under `/chess-station/api/v1`. The contract, including field definitions and error responses, is specified in `openapi.yaml` and rendered in Swagger UI. A future incompatible contract can use a separate versioned path.
+The paths below are relative to `/api/v1`. The public API base URL is `http://201.34.159.85/chess-station/api/v1`. The contract, including field definitions and error responses, is specified in `openapi.yaml` and rendered in Swagger UI. A future incompatible contract can use a separate versioned path.
 
 | Method and path | Purpose | Success |
 | --- | --- | --- |
@@ -247,7 +248,7 @@ location @chess_station_too_many_requests {
 ### Release and rollback
 
 - Prepare and verify the database before changing the service's connection settings. Apply schema changes to the target database before starting code that depends on them.
-- Back up the configuration before changing Nginx routes. Run `nginx -t` before reloading Nginx. The host also serves [Notes](http://201.34.159.85/notes/) through separate routes.
+- Back up the configuration before changing Nginx routes. Run `nginx -t` before reloading Nginx.
 - Verify that the API lists games and returns a known game by ID. Open Swagger UI and confirm that it uses the public API prefix. Check that the web client loads. If the deployment changed the selected catalog, retain the previous connection settings for rollback.
 
 ## Verification
