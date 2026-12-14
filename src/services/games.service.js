@@ -21,12 +21,12 @@ function readPgnTags(pgn) {
   while (remaining.startsWith('[')) {
     const match = tagPattern.exec(remaining);
     if (!match || !match[2].trim()) {
-      throw validationError('Некорректный заголовок PGN');
+      throw validationError('Malformed PGN header tag.');
     }
 
     const [header, name, value] = match;
     if (tags.has(name)) {
-      throw validationError('Имена тегов PGN не должны повторяться');
+      throw validationError('PGN tag names must be unique.');
     }
     tags.set(name, value);
     remaining = remaining.slice(header.length).trimStart();
@@ -37,42 +37,42 @@ function readPgnTags(pgn) {
 
 function validateGameInput(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) {
-    throw validationError('Тело запроса должно быть JSON-объектом');
+    throw validationError('The request body must be a JSON object.');
   }
 
   const extraFields = Object.keys(input).filter((field) => field !== 'pgn');
   if (extraFields.length > 0) {
-    const details = extraFields.map((field) => ({ field, message: 'Лишнее поле' }));
-    throw validationError('В запросе есть лишние поля', details);
+    const details = extraFields.map((field) => ({ field, message: 'Unexpected field.' }));
+    throw validationError('The request contains unexpected fields.', details);
   }
 
   const { pgn } = input;
   if (typeof pgn !== 'string' || !pgn.trim()) {
-    throw validationError('Поле pgn должно содержать непустую строку');
+    throw validationError('The pgn field must be a non-empty string.');
   }
   if (pgn.startsWith('\uFEFF') || pgn.includes('\0') || !pgn.isWellFormed()) {
-    throw validationError('PGN содержит недопустимые символы');
+    throw validationError('The PGN contains invalid characters.');
   }
   if (Buffer.byteLength(pgn, 'utf8') > maxPgnBytes) {
-    throw validationError('Размер PGN превышает 128 КиБ');
+    throw validationError('The PGN exceeds the 128 KiB size limit.');
   }
 
   const tags = readPgnTags(pgn);
   for (const name of ['White', 'Black', 'Event']) {
     const value = tags.get(name);
     if (value && Array.from(value).length > maxMetadataLength) {
-      throw validationError(`Длина тега ${name} превышает ${maxMetadataLength} символов`);
+      throw validationError(`The ${name} tag must be at most ${maxMetadataLength} characters long.`);
     }
   }
 
   const date = tags.get('Date') ?? '????.??.??';
   const dateError = pgnDateError(date);
   if (dateError) {
-    throw validationError('Некорректная дата партии в теге Date', [{ field: 'Date', message: dateError }]);
+    throw validationError('Invalid game date in the Date tag.', [{ field: 'Date', message: dateError }]);
   }
   const result = tags.get('Result') ?? '*';
   if (!results.includes(result)) {
-    throw validationError('Тег Result должен содержать 1-0, 0-1, 1/2-1/2 или *');
+    throw validationError('The Result tag must be 1-0, 0-1, 1/2-1/2, or *.');
   }
 
   return {
@@ -93,14 +93,14 @@ function validateGameInput(input) {
 function validatePositiveInteger(value, field, max) {
   const number = typeof value === 'string' && /^[0-9]+$/.test(value) ? Number(value) : 0;
   if (number < 1 || number > max) {
-    throw validationError(`Параметр ${field} должен быть целым числом от 1 до ${max}`);
+    throw validationError(`The ${field} parameter must be an integer from 1 to ${max}.`);
   }
   return number;
 }
 
 function searchText(value, field) {
   if (typeof value !== 'string' || value.includes('\0') || !value.isWellFormed()) {
-    throw validationError(`Параметр ${field} должен быть строкой без недопустимых символов`);
+    throw validationError(`The ${field} parameter must be a string without invalid characters.`);
   }
   return value.trim();
 }
@@ -110,14 +110,14 @@ function searchYear(value, field) {
     return undefined;
   }
   if (typeof value !== 'string' || !/^[0-9]{1,4}$/.test(value)) {
-    throw validationError(`Параметр ${field} должен быть целым числом от 1 до 9999`);
+    throw validationError(`The ${field} parameter must be an integer from 1 to 9999.`);
   }
   return String(validatePositiveInteger(value, field, 9999)).padStart(4, '0');
 }
 
 function requireGame(game) {
   if (!game) {
-    throw new ApiError(404, 'GAME_NOT_FOUND', 'Партия не найдена');
+    throw new ApiError(404, 'GAME_NOT_FOUND', 'Game not found.');
   }
   return game;
 }
@@ -125,7 +125,7 @@ function requireGame(game) {
 export async function getGames(query) {
   const { page = '1', limit = '20', result, sort = 'added' } = query;
   if (typeof sort !== 'string' || !Object.hasOwn(gamesRepository.gameOrder, sort)) {
-    throw validationError('Недопустимое значение параметра sort');
+    throw validationError('Invalid sort order.');
   }
   const filters = Object.fromEntries(['player', 'white', 'black', 'event'].map((field) => [
     field, searchText(query[field] ?? '', field),
@@ -133,10 +133,10 @@ export async function getGames(query) {
   const yearFrom = searchYear(query.yearFrom, 'yearFrom');
   const yearTo = searchYear(query.yearTo, 'yearTo');
   if (yearFrom && yearTo && yearFrom > yearTo) {
-    throw validationError('Начальный год не может быть позже конечного');
+    throw validationError('The start year must be the same as or earlier than the end year.');
   }
   if (result !== undefined && !results.includes(result)) {
-    throw validationError('Параметр result должен содержать 1-0, 0-1, 1/2-1/2 или *');
+    throw validationError('The result parameter must be 1-0, 0-1, 1/2-1/2, or *.');
   }
 
   const pageNumber = validatePositiveInteger(page, 'page', Number.MAX_SAFE_INTEGER);
@@ -156,12 +156,12 @@ export async function getGames(query) {
 
 export async function getSuggestions({ field, q }) {
   if (!['player', 'white', 'black', 'event'].includes(field)) {
-    throw validationError('Недопустимое поле для подсказок');
+    throw validationError('Invalid suggestion field. Use player, white, black, or event.');
   }
   const prefix = searchText(q, 'q');
   const length = Array.from(prefix).length;
   if (length < 2 || length > maxMetadataLength) {
-    throw validationError(`Для подсказок требуется от 2 до ${maxMetadataLength} символов`);
+    throw validationError(`The suggestion prefix must be between 2 and ${maxMetadataLength} characters long.`);
   }
   return { items: await gamesRepository.findSuggestions(field === 'player' ? ['white', 'black'] : [field], prefix) };
 }

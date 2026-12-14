@@ -27,7 +27,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(document));
 app.use('/api/v1/games', gamesRouter);
 
 app.use('/api/v1', (_req, res) => {
-  res.status(404).json({ code: 'NOT_FOUND', message: 'Маршрут API не найден' });
+  res.status(404).json({ code: 'NOT_FOUND', message: 'API endpoint not found.' });
 });
 
 app.use('/api/v1', (error, _req, res, next) => {
@@ -39,14 +39,14 @@ app.use('/api/v1', (error, _req, res, next) => {
     return res.status(status).json({ code, message, details });
   }
   if (error.status === 413) {
-    return res.status(413).json({ code: 'PAYLOAD_TOO_LARGE', message: 'Размер тела запроса превышает 1 МиБ' });
+    return res.status(413).json({ code: 'PAYLOAD_TOO_LARGE', message: 'Request body is too large.' });
   }
   if (error.status >= 400 && error.status < 500) {
-    return res.status(400).json({ code: 'VALIDATION_ERROR', message: 'Некорректный HTTP-запрос' });
+    return res.status(400).json({ code: 'VALIDATION_ERROR', message: 'Invalid HTTP request.' });
   }
 
   console.error(error);
-  return res.status(500).json({ code: 'INTERNAL_ERROR', message: 'Внутренняя ошибка сервера' });
+  return res.status(500).json({ code: 'INTERNAL_ERROR', message: 'An unexpected server error occurred.' });
 });
 
 export default app;

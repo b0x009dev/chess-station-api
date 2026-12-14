@@ -230,6 +230,20 @@ The service loads its database environment through a systemd drop-in. The file i
 
 The public proxy limits request bodies to 2 MiB and allows 10 requests per second per IP address with a burst of 20. Express applies a 1 MiB limit to the JSON body. If either body limit is exceeded, the request returns `413 PAYLOAD_TOO_LARGE`. If a valid JSON body contains a `pgn` string over 128 KiB in UTF-8, the request returns `400 VALIDATION_ERROR`.
 
+Use these JSON responses in the existing Nginx error locations to keep gateway errors consistent with Swagger UI and the API.
+
+~~~nginx
+location @chess_station_payload_too_large {
+    default_type application/json;
+    return 413 '{"code":"PAYLOAD_TOO_LARGE","message":"Request body is too large."}';
+}
+
+location @chess_station_too_many_requests {
+    default_type application/json;
+    return 429 '{"code":"TOO_MANY_REQUESTS","message":"Too many requests. Try again shortly."}';
+}
+~~~
+
 ### Release and rollback
 
 - Prepare and verify the database before changing the service's connection settings. Apply schema changes to the target database before starting code that depends on them.

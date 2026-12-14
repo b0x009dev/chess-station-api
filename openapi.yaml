@@ -3,87 +3,91 @@ info:
   title: ChessStation API
   version: 1.0.0
   description: >-
-    В первой версии API ChessStation предоставляет доступ к базе шахматных партий.
-    Сервер возвращает список партий постранично и поддерживает поиск по игрокам,
-    событию, году и результату. Через API можно получить партию по идентификатору,
-    добавить новую партию, заменить PGN сохранённой партии или удалить её. Сервер хранит исходный
-    текст PGN целиком и извлекает из заголовков имена игроков, событие, дату
-    и результат для отображения в списке.
+    Browse and search the ChessStation game catalog. Filter by player, event, year,
+    or result. Retrieve a game by ID, add a new game, replace its PGN, or delete it.
+    The API stores the full PGN and extracts the player names, event, date, and
+    result used in the game list.
 servers:
   - url: /chess-station/api/v1
-    description: Публичный API
+    description: Public API
 paths:
   /games:
     get:
-      summary: Получить список партий
+      summary: List games
       description: |
-        Возвращает метаданные без PGN. Сортировка применяется к совпавшим партиям до пагинации.
-        total – число всех записей, соответствующих фильтру, до пагинации.
-        Пустая база, отсутствие совпадений и страница за пределами списка дают 200 с пустым items.
-        Некорректные page и limit (включая пустые, дробные и выходящие за диапазон значения)
-        не исправляются автоматически и дают 400. Значения по умолчанию применяются только при отсутствии параметров.
-        При указании нескольких фильтров партия должна соответствовать каждому из них.
-        Фильтр по году исключает партии с неизвестным годом и учитывает партии с неизвестными месяцем или днём.
+        Returns a page of game metadata. The API sorts matching records before selecting
+        the page. `total` is the number of matches across all pages.
+        An empty catalog, a search with no matches, and a page beyond the last result
+        all return `200` with an empty `items` array.
+
+        Defaults apply when `page` or `limit` is omitted. Empty values, fractions,
+        and integers outside the documented range return `400`.
+
+        A game must match every supplied filter. Year filters require a known year
+        and can match games with an unknown month or day.
       parameters:
         - name: player
           in: query
           description: |
-            Регистронезависимый поиск буквальной подстроки в white или black (латиница и кириллица).
-            Значение очищается через trim; пустое считается отсутствующим.
-            Символы %, _ и обратная косая черта ищутся буквально. NUL и непарные суррогаты недопустимы.
+            Case-insensitive literal substring of either player's name.
+            The API trims surrounding whitespace and ignores empty values.
+            Use `%`, `_`, and backslashes as literal characters. NUL and unpaired
+            UTF-16 surrogates are invalid.
           allowEmptyValue: true
           schema:
             type: string
         - name: white
           in: query
-          description: Буквальная регистронезависимая подстрока в имени белых. Пустое значение игнорируется.
+          description: Case-insensitive literal substring of the White player name. Empty values are ignored.
           allowEmptyValue: true
           schema:
             type: string
         - name: black
           in: query
-          description: Буквальная регистронезависимая подстрока в имени чёрных. Пустое значение игнорируется.
+          description: Case-insensitive literal substring of the Black player name. Empty values are ignored.
           allowEmptyValue: true
           schema:
             type: string
         - name: event
           in: query
-          description: Буквальная регистронезависимая подстрока в названии события. Пустое значение игнорируется.
+          description: Case-insensitive literal substring of the event name. Empty values are ignored.
           allowEmptyValue: true
           schema:
             type: string
         - name: yearFrom
           in: query
-          description: Начальный год включительно. При наличии обеих границ не может быть позже yearTo.
+          description: Inclusive start year. If both bounds are supplied, this value must be at most `yearTo`.
           schema:
             type: integer
             minimum: 1
             maximum: 9999
         - name: yearTo
           in: query
-          description: Конечный год включительно.
+          description: Inclusive end year.
           schema:
             type: integer
             minimum: 1
             maximum: 9999
         - name: result
           in: query
-          description: Результат партии. Звёздочка означает, что результат не указан.
+          description: Game result. An asterisk indicates that the result is unspecified.
           schema:
             type: string
             enum: ['1-0', '0-1', '1/2-1/2', '*']
         - name: sort
           in: query
           description: |
-            added и added-asc – по времени добавления от последних записей к ранним и в обратном порядке.
-            date-desc и date-asc – по дате партии от новых к старым и в обратном порядке.
-            white-asc, black-asc и event-asc – по имени белых, имени чёрных или событию в алфавитном
-            порядке. Суффикс -desc задаёт обратный порядок. Регистр букв не учитывается,
-            пустые значения и заглушка ? всегда идут в конце.
-            При сортировке по дате неизвестный год всегда в конце. В пределах одного года неизвестный
-            месяц следует за известными, в пределах одного месяца неизвестный день следует за известными.
-            При равенстве ключей записи сортируются по убыванию id. Для added-asc используется
-            возрастание id, чтобы полностью обратить порядок добавления.
+            `added` sorts by creation time, newest records first. `added-asc`
+            reverses that order. `date-desc` and `date-asc` sort by game date.
+
+            `white-asc`, `black-asc`, and `event-asc` sort by player or event name
+            in alphabetical order without regard to case. The `-desc` variants
+            reverse that order. Empty values and `?` appear last.
+
+            When sorting by game date, unknown years appear last. Unknown months
+            follow known months in the same year, and unknown days follow known
+            days in the same month. Ties are broken by descending ID, except
+            that `added-asc` breaks ties by ascending ID.
           schema:
             type: string
             enum: [added, added-asc, date-desc, date-asc, white-asc, white-desc, black-asc, black-desc, event-asc, event-desc]
@@ -104,7 +108,7 @@ paths:
             default: 20
       responses:
         '200':
-          description: Список партий
+          description: Page of game summaries
           content:
             application/json:
               schema:
@@ -116,8 +120,8 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
     post:
-      summary: Создать партию
-      description: Сохраняет PGN без изменений и извлекает метаданные. Одинаковые PGN могут храниться как отдельные партии.
+      summary: Create a game
+      description: Stores the supplied PGN unchanged and extracts the metadata. Submitting the same PGN again creates a separate game record.
       requestBody:
         required: true
         content:
@@ -126,7 +130,7 @@ paths:
               $ref: '#/components/schemas/GameInput'
       responses:
         '201':
-          description: Партия создана
+          description: Game created
           content:
             application/json:
               schema:
@@ -141,29 +145,30 @@ paths:
           $ref: '#/components/responses/InternalError'
   /games/suggestions:
     get:
-      summary: Получить подсказки для поиска
+      summary: Suggest player or event names
       description: |
-        Поиск по началу имени или названия без учёта регистра. Точное совпадение идёт первым,
-        остальные значения расположены по частоте в каталоге, затем по ключу поиска.
+        Finds names beginning with the given prefix, ignoring case. An exact match
+        appears first. The remaining suggestions are ordered by frequency in the
+        catalog, then by the case-normalized name.
       parameters:
         - name: field
           in: query
           required: true
-          description: Поле поиска. Значение player объединяет имена белых и чёрных.
+          description: Field to search. Use `player` to search both player fields.
           schema:
             type: string
             enum: [player, white, black, event]
         - name: q
           in: query
           required: true
-          description: Начало имени или названия. Краевые пробелы не учитываются.
+          description: Prefix of a player or event name. The API ignores surrounding whitespace.
           schema:
             type: string
             minLength: 2
             maxLength: 255
       responses:
         '200':
-          description: До восьми уникальных подсказок
+          description: Up to eight distinct suggestions
           content:
             application/json:
               schema:
@@ -186,17 +191,19 @@ paths:
       - name: id
         in: path
         required: true
-        description: Положительное целое число в диапазоне integer PostgreSQL. Некорректное значение даёт 400, отсутствующая партия с корректным id – 404.
+        description: |
+          Positive PostgreSQL integer. An invalid ID returns `400`. A valid ID
+          with no corresponding game returns `404`.
         schema:
           type: integer
           format: int32
           minimum: 1
           maximum: 2147483647
     get:
-      summary: Получить партию
+      summary: Get a game
       responses:
         '200':
-          description: Полная партия с исходным PGN
+          description: Game record with its stored PGN
           content:
             application/json:
               schema:
@@ -210,11 +217,11 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
     put:
-      summary: Заменить PGN партии
+      summary: Replace a game's PGN
       description: |
-        Полностью заменяет PGN и заново извлекает метаданные. Не создаёт отсутствующую партию.
-        createdAt не меняется; updatedAt обновляется только при фактическом изменении PGN.
-        Последняя успешная запись заменяет предыдущую.
+        Replaces the full PGN of an existing game and extracts its metadata again.
+        The API preserves `createdAt` and updates `updatedAt` only when the PGN
+        changes. If multiple updates succeed, the last write takes effect.
       requestBody:
         required: true
         content:
@@ -223,7 +230,7 @@ paths:
               $ref: '#/components/schemas/GameInput'
       responses:
         '200':
-          description: Полная сохранённая партия
+          description: Updated game record with its stored PGN
           content:
             application/json:
               schema:
@@ -239,10 +246,10 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
     delete:
-      summary: Удалить партию
+      summary: Delete a game
       responses:
         '204':
-          description: Партия удалена, тело отсутствует
+          description: Game deleted. The response has no body.
         '400':
           $ref: '#/components/responses/BadRequest'
         '404':
@@ -262,21 +269,35 @@ components:
           type: string
           minLength: 1
           description: |
-            Непустой, не только пробельный PGN. Сохраняется без изменения.
-            Начальный BOM, NUL и непарные суррогаты Unicode запрещены.
-            Сервер проверяет начальный блок заголовков, имена из латинских букв (регистр значим),
-            отсутствие повторяющихся имён, непустые значения без двойных кавычек,
-            обратной косой черты и управляющих символов. Пустая строка между заголовками
-            и ходами не обязательна. Date задаётся в формате YYYY.MM.DD. Неизвестный год обозначается
-            как ????, неизвестные месяц и день – как ??. Известный год допускается с 1400 года
-            по текущий год UTC включительно. Известные месяц и день проверяются по календарю,
-            включая високосные годы. Если год неизвестен, 29 февраля допустимо.
-            Значение Result должно соответствовать перечислению в GameSummary.
-            Размер PGN ограничен 128 КиБ (131072 байта в UTF-8). Значения тегов White,
-            Black и Event ограничены 255 кодовыми точками Unicode каждое. Превышение
-            этих лимитов даёт 400. Превышение предела HTTP-тела в Express (1 МиБ) даёт 413.
-            Сервер не проверяет легальность ходов, число партий, варианты, аннотации,
-            нестандартную начальную позицию или совпадение Result с маркером ходов.
+            PGN text containing at least one non-whitespace character. The API stores
+            the text unchanged. A leading byte order mark (BOM), NUL, and unpaired
+            UTF-16 surrogates are invalid.
+
+            In the leading header block, tag names consist of ASCII letters, are
+            case-sensitive, and must be unique. Tag values must contain at least one
+            non-whitespace character and cannot contain double quotes, backslashes,
+            or control characters. The blank line before the move text is optional.
+
+            Use `YYYY.MM.DD` for `Date`, `????` for an unknown year, and `??` for an
+            unknown month or day. Known years must fall between 1400 and the current
+            UTC year, inclusive. Known months and days are checked against the
+            calendar. February 29 is accepted when the year is unknown.
+            `Result` must be one of the values defined in `GameSummary`.
+
+            PGN is limited to 128 KiB (131,072 bytes in UTF-8). Each `White`,
+            `Black`, and `Event` value is limited to 255 Unicode code points.
+            Exceeding these limits returns `400`. Exceeding the Express JSON body
+            limit of 1 MiB returns `413`.
+
+            This validation covers the header block. The API stores the move text
+            as supplied, including any variations or annotations. The client
+            determines whether it can replay the game.
+          example: |
+            [White "Anderssen, Adolf"]
+            [Black "Kieseritzky, Lionel"]
+            [Result "*"]
+
+            1. e4 e5 *
     GameSummary:
       type: object
       required: [id, white, black, event, date, result, createdAt, updatedAt]
@@ -289,29 +310,29 @@ components:
           maximum: 2147483647
         white:
           type: string
-          description: Из тега White; при отсутствии – '?'.
+          description: White player name from the `White` tag. Defaults to `?` when the tag is absent.
         black:
           type: string
-          description: Из тега Black; при отсутствии – '?'.
+          description: Black player name from the `Black` tag. Defaults to `?` when the tag is absent.
         event:
           type: string
-          description: Из тега Event; при отсутствии – '?'.
+          description: Event name from the `Event` tag. Defaults to `?` when the tag is absent.
         date:
           type: string
           pattern: '^(?:[0-9]{4}|\?{4})\.(?:[0-9]{2}|\?{2})\.(?:[0-9]{2}|\?{2})$'
-          description: Текстовая дата из тега Date в формате PGN. При отсутствии тега используется '????.??.??'.
+          description: Game date in PGN format from the `Date` tag. Defaults to `????.??.??` when the tag is absent.
         result:
           type: string
           enum: ['1-0', '0-1', '1/2-1/2', '*']
-          description: Из тега Result; при отсутствии – '*'.
+          description: Game result from the `Result` tag. Defaults to `*` when the tag is absent.
         createdAt:
           type: string
           format: date-time
-          description: Время создания в UTC с суффиксом Z.
+          description: Creation timestamp in UTC with a `Z` suffix.
         updatedAt:
           type: string
           format: date-time
-          description: Время последнего изменения PGN в UTC с суффиксом Z. При создании равно createdAt.
+          description: Timestamp of the last PGN change in UTC with a `Z` suffix. Equal to `createdAt` when the game is created.
     Game:
       type: object
       required: [id, pgn, white, black, event, date, result, createdAt, updatedAt]
@@ -324,7 +345,7 @@ components:
           maximum: 2147483647
         pgn:
           type: string
-          description: Исходная сохранённая строка PGN без изменений.
+          description: PGN text exactly as stored.
         white:
           type: string
         black:
@@ -340,11 +361,11 @@ components:
         createdAt:
           type: string
           format: date-time
-          description: UTC с суффиксом Z.
+          description: Creation timestamp in UTC with a `Z` suffix.
         updatedAt:
           type: string
           format: date-time
-          description: UTC с суффиксом Z.
+          description: Timestamp of the last PGN change in UTC with a `Z` suffix.
     GameList:
       type: object
       required: [items, total, page, limit]
@@ -389,35 +410,57 @@ components:
   responses:
     BadRequest:
       description: |
-        VALIDATION_ERROR. Некорректные параметры, невалидный JSON, пустое тело,
-        неверный тип тела или pgn, отсутствующее pgn, лишние поля или нарушенные правила PGN.
-        При наличии лишних полей details содержит отдельный элемент с именем каждого такого поля.
-        При недопустимой дате details содержит элемент с полем Date и пояснением.
+        `VALIDATION_ERROR` covers invalid parameters, malformed JSON, an empty body,
+        a missing or invalid `pgn` field, unexpected fields, and PGN validation errors.
+        `details` includes one entry per unexpected field. For an invalid date, it
+        includes a `Date` entry with an explanation.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+          example:
+            code: VALIDATION_ERROR
+            message: Invalid game date in the Date tag.
+            details:
+              - field: Date
+                message: Enter a valid day for this month, or ?? if unknown.
     GameNotFound:
-      description: GAME_NOT_FOUND – партия с корректным id отсутствует.
+      description: >-
+        `GAME_NOT_FOUND` indicates that the requested ID does not identify a stored game.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+          example:
+            code: GAME_NOT_FOUND
+            message: Game not found.
     PayloadTooLarge:
-      description: PAYLOAD_TOO_LARGE – превышен допустимый размер HTTP-тела.
+      description: >-
+        `PAYLOAD_TOO_LARGE` indicates that the request body exceeds the allowed size.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+          example:
+            code: PAYLOAD_TOO_LARGE
+            message: Request body is too large.
     TooManyRequests:
-      description: TOO_MANY_REQUESTS – превышена допустимая частота запросов.
+      description: >-
+        `TOO_MANY_REQUESTS` indicates that the request rate exceeded the public proxy limit.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+          example:
+            code: TOO_MANY_REQUESTS
+            message: Too many requests. Try again shortly.
     InternalError:
-      description: INTERNAL_ERROR – внутренняя ошибка без раскрытия технических подробностей.
+      description: >-
+        `INTERNAL_ERROR` indicates an unexpected server failure.
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+          example:
+            code: INTERNAL_ERROR
+            message: An unexpected server error occurred.
