@@ -2,7 +2,7 @@
 
 ChessStation is a chess database and analysis system for studying games and positions, researching openings, and preparing for opponents and tournaments. The first release provides a searchable catalog and tools for replaying, editing, and analyzing individual games.
 
-ChessStation API stores games in PostgreSQL. It preserves the full PGN and extracts the metadata needed to search, sort, and display records. The web client uses API v1 to access the demo catalog of approximately 4.7 million games.
+ChessStation API stores games in PostgreSQL. It preserves the full PGN and extracts the metadata needed to search, sort, and display records. The repository includes 100 games in PGN format to populate the demo database.
 
 The ChessStation Web repository is available at the following address:
 
@@ -19,11 +19,9 @@ The catalog lists each game's players, event, date, and result. The editor uses 
 
 The API validates the request and checks the PGN's leading tag pairs. The web client uses a chess rules library to check move legality and replay supported records. It runs Stockfish in the browser. The client can still show and export a stored PGN that it cannot replay or edit.
 
-The sample and main catalogs use the same schema, indexes, and API contract. The 100-game sample supports repeatable local tests. The main catalog is used to assess search performance and verify how the application handles the range of names, events, and partial dates found in the full dataset.
-
 ## Local setup
 
-Use Node.js 24 and PostgreSQL 18 with ICU support. The schema uses the `und-x-icu` collation and the `pg_trgm` extension.
+Use Node.js 24 and PostgreSQL 18 with ICU support. Text comparisons use the `und-x-icu` collation.
 
 Install the Node.js dependencies with `npm ci`. Connect through `psql` as a PostgreSQL administrator and create a role and a separate database for the demo dataset. If your local connection requires a password, set one with `\password chess_station`.
 
@@ -32,14 +30,14 @@ CREATE ROLE chess_station LOGIN;
 CREATE DATABASE chess_station_demo OWNER chess_station;
 ~~~
 
-Copy `.env.example` to `.env`. Set `PGDATABASE=chess_station_demo` and supply your connection settings. If the role cannot create `pg_trgm`, ask a database administrator to enable the extension in the target database before running `npm run init-db`.
+Copy `.env.example` to `.env`. Supply the connection settings for `chess_station_demo`.
 
 ~~~sh
 npm run init-db
 npm start
 ~~~
 
-The API listens on `127.0.0.1:3001` by default. Local Swagger UI is available at [http://127.0.0.1:3001/api-docs/](http://127.0.0.1:3001/api-docs/). In another terminal, load the 100 bundled games with `npm run seed:demo`.
+The API listens on `127.0.0.1:3001` by default. Local Swagger UI is available at [http://127.0.0.1:3001/api-docs/](http://127.0.0.1:3001/api-docs/). In another terminal, load the 100 bundled games into the empty database with `npm run seed:demo`.
 
 ### Configuration
 
@@ -48,18 +46,18 @@ The API listens on `127.0.0.1:3001` by default. Local Swagger UI is available at
 | `PORT` | `3001` | HTTP port |
 | `OPENAPI_SERVER_URL` | `/api/v1` | Base path for Swagger UI requests. An empty value uses the server URL declared in `openapi.yaml`. |
 | `PGHOST` / `PGPORT` | `127.0.0.1` / `5432` | PostgreSQL endpoint |
-| `PGDATABASE` | `chess_station_catalog` | Target database. Use `chess_station_demo` for the local setup above. |
+| `PGDATABASE` | `chess_station_demo` | Target PostgreSQL database |
 | `PGUSER` / `PGPASSWORD` | `chess_station` / empty | PostgreSQL credentials |
 
 Process environment variables take precedence over `.env`. The seed and scenario scripts use `PORT` to locate the local API.
 
-### Running with the sample catalog
+### Loading and resetting the demo games
 
-The sample files are in `scripts/data/demo-games`, with one game per file. The seed script posts each PGN separately through `POST /games`. This exercises the same validation, metadata extraction, and search updates as saving a new game in the editor. Each successful run adds another copy of the dataset. If a request fails partway through, the games already inserted remain in the database.
+The 100 bundled PGNs are in `scripts/data/demo-games`, with one game per file. The set includes historical and recent games, among them the Immortal Game and the Opera Game. The seed script posts each PGN separately through `POST /games`. This exercises the same validation, metadata extraction, and search updates as saving a new game in the editor. Each successful run adds another copy of the dataset. If a request fails partway through, the games already inserted remain in the database.
 
 Run the service and the seed script with the same `PORT`. Use different ports and database names when running more than one local API instance. Game URLs contain database-local IDs, so the same URL can identify a different game after changing the connected database.
 
-Before resetting the sample, confirm that `PGDATABASE` points to the demo database. The name passed to `clear-db` must match the database the script connects to. The command truncates games and suggestions, including records added through the editor, and resets the identity sequence.
+Before resetting the sample, confirm that `PGDATABASE` points to the demo database. The name passed to `clear-db` must match the database the script connects to. The command removes all games, including records added through the editor, and resets the identity sequence.
 
 ## HTTP API
 
@@ -127,10 +125,10 @@ API errors include `code`, `message`, and optional `details`. Clients can use th
 | HTTP | `src/routes/` and `src/controllers/` | Parse HTTP inputs, call the corresponding service and return the response. |
 | Service | `src/services/` | Validate request parameters and PGN headers, extract metadata, and enforce the rules for storing and retrieving games. |
 | Persistence | `src/repositories/` | Query PostgreSQL and map stored fields to API responses. |
-| Schema and maintenance | `database/` | Create tables, indexes and triggers, import snapshots and maintain the catalog. |
-| Catalog preparation | `scripts/` | Prepare large datasets, load the small fixture through the API and exercise the HTTP contract. |
+| Schema and maintenance | `database/` | Initialize the schema and reset the demo database. |
+| Seed and verification | `scripts/` | Load the bundled games through the API and run an integration scenario. |
 
-Express handles HTTP requests and responses. The service layer applies validation and game storage rules, and the repository keeps SQL out of the HTTP layer. PostgreSQL supports indexed queries and updates games, suggestions, and the catalog count within a transaction.
+Express handles HTTP requests and responses. The service layer applies validation and game storage rules, and the repository keeps SQL out of the HTTP layer. PostgreSQL stores the games and handles filtering, sorting, pagination, and autocomplete.
 
 ### Game record
 
@@ -147,64 +145,15 @@ The PGN date records when the game was played. The timestamps record when the da
 
 ### Source PGN and catalog metadata
 
-The stored PGN retains all tags supplied in the write request, including those outside the catalog's search fields. Corrections to the indexed names and events can be applied separately. A game can therefore be found under a corrected name and still be exported with the original PGN spelling.
+The stored PGN retains all tags supplied in the write request, including those outside the catalog's search fields. The searchable player names and event come from these tags with surrounding whitespace removed.
 
-Each database assigns its own game IDs. For bulk imports, the preparation script assigns higher IDs to higher-priority games. Default sorting breaks ties in the import timestamp by descending ID. Editing a stored game preserves its ID. By default, games added after the import appear first. Game date is a separate sort key.
+Each database assigns its own game IDs. The default order lists recently added games first and uses the ID to break ties. Editing a game preserves its ID and creation timestamp. Game date is a separate sort key.
 
-### Search at catalog scale
+### Search and autocomplete
 
-Substring search uses PostgreSQL's `lower()` with the ICU collation to compare text without regard to case. For fragments with at least three consecutive letters or digits, the query adds a condition that can use the trigram index to narrow the candidate set. The literal substring check in each requested field determines the final matches. Short queries and common names can match many records and take longer to count.
+PostgreSQL compares player names and events with case-insensitive substring matching. Each list request returns the exact number of matches and one page from the same SQL statement. The count remains available when the requested page is empty.
 
-The `catalog_size` table supplies the exact total for unfiltered requests. It is maintained in the same transaction as inserts and deletes. Filtered requests calculate the exact count and retrieve one page in the same SQL statement. Offset pagination supports numbered pages and allows the client to show the total number of pages. Large offsets and filters that match many games, including broad year filters, can increase response time.
-
-The `game_suggestions` table stores distinct names and event values with occurrence counts. Its prefix index lets autocomplete search those values directly. Writes update the suggestion counts transactionally, and the bulk importer rebuilds them after loading a dataset. The client gets suggestions from the metadata index, so autocomplete works across the catalog with only a short list of values in each response.
-
-## Catalog maintenance
-
-The main catalog combines Lichess Broadcasts with ChessStation's curated game collection. The broadcasts cover recent tournaments. The curated collection adds historical events, World Championship and Candidates games, Olympiads, and other competitions. Together they support research across periods and levels of play. The repository bundles a separate 100-game set for local testing.
-
-### Source data and preparation
-
-- Lichess Broadcasts supplies tournament games under CC BY-SA 4.0. Prepared PGNs retain source and license information where the source provides it. [Lichess Broadcasts downloads](https://database.lichess.org/#broadcasts)
-- Large source archives and prepared imports are kept separately from the repository. The files under `scripts/data/demo-games` and `scripts/data/historical-games` are inputs to the preparation script. A rebuilt catalog can differ in size from the published catalog because it uses the inputs available to that run.
-- Preparation retains a replayable main line. The preparation script excludes games with unsupported starting positions and represents invalid or missing dates as unknown. It identifies duplicates by comparing both player names, the date, event, round, and moves with the move numbers removed. It retains the highest-priority entry for each matching key. Differences in source metadata can leave several versions of a game in the catalog.
-- `normalize:catalog` is a separate maintenance operation for known defects in existing player and event metadata. It preserves PGN, game IDs, and record timestamps.
-
-### Commands
-
-| Command | Purpose |
-| --- | --- |
-| `npm run init-db` | Apply the schema and initialize supporting tables. Existing games are preserved. |
-| `npm run prepare:catalog -- broadcast.pgn catalog.csv` | Combine a prepared broadcast PGN with the bundled files, deduplicate matching records, and write a new CSV. |
-| `npm run import:catalog -- catalog.csv` | Load the CSV with PostgreSQL `COPY`. Requires `psql` on `PATH` and an empty `games` table. |
-| `npm run normalize:catalog -- <database>` | Correct known metadata defects in the connected database, preserving PGN and game IDs. |
-| `npm run clear-db -- <database>` | Remove all games and suggestions from the connected database and reset the identity sequence. |
-
-For `normalize:catalog` and `clear-db`, `PGDATABASE` selects the database and `<database>` confirms its name.
-
-Use `pgn-extract` to check that the moves can be replayed and keep the main line from the raw broadcast PGN before running `prepare:catalog`.
-
-~~~sh
-pgn-extract -C -N -V --nosetuptags --nobadresults --minply 2 --quiet -w 10000 -l broadcast.log -o broadcast.pgn broadcast-raw.pgn
-~~~
-
-### Preparing and loading a snapshot
-
-1. Decompress the monthly broadcast downloads and combine the PGN files in chronological order. Run the `pgn-extract` command above to keep main lines without comments, variations, or numeric annotation glyphs. Review the log for rejected games.
-2. Run `npm run prepare:catalog -- broadcast.pgn catalog.csv`. Use an output path that does not already exist. The script combines the broadcast and bundled records, normalizes their metadata, and assigns IDs by priority. It reports the number of selected records from each source.
-3. Set `PGDATABASE` to a separate, empty database and run `npm run init-db`, then `npm run import:catalog -- catalog.csv`. The import needs `psql` on `PATH` and a role that owns the target tables. In one transaction, it locks `games` exclusively, loads the rows with `COPY`, validates the ID sequence, updates the catalog count, and rebuilds the suggestion table.
-4. Start an API instance on the new database. Check its game count, retrieve the full PGN for a few known historical and recent games, and verify autocomplete. Switch the deployment to the new database after those checks pass.
-
-Pointing `PGDATABASE` to the new database switches the set of records available to clients. Because a snapshot starts with an empty games table, transfer any user-created or edited games that must carry over before switching databases.
-
-### Using the two datasets
-
-| Dataset | Intended use | Checks |
-| --- | --- | --- |
-| The 100-game demo | Local development and repeatable functional checks | Create, retrieve, update, and delete test games. Verify exact result counts and suggestions. Check that the retrieved PGN matches the original. |
-| Main catalog | Search and playback at realistic scale | Check sorting with partial dates, search for both common and rare names, and test autocomplete. Compare the response times for broad and selective filters. |
-
-Use the sample to reproduce a failure with a known dataset. Use the main catalog to assess index behavior and check varied source metadata against the same contract.
+Autocomplete matches the beginning of a player name or event. PostgreSQL ranks the distinct values using the games currently stored, so changes to a game are reflected as soon as the write completes.
 
 ## Deployment
 
@@ -270,7 +219,7 @@ Version 1 provides a shared catalog without authentication or per-user collectio
 
 The schema stores player names and events as text on each game record. Several spellings of a player's name or several editions of one game may therefore appear in the catalog. Reliable statistics for a player or event will require linking aliases and identifying records that describe the same game.
 
-The first release focuses on bulk import, exact result counts, and a direct path from a PGN to a game record. Preserving the PGN lets later versions extract more information from existing records. Separating HTTP handling, validation, and persistence allows those features to evolve independently while compatible clients continue to use API v1.
+The first release supports PGN storage, search by game metadata, and exact result counts. Preserving the PGN lets later versions extract more information from existing records. Separating HTTP handling, validation, and persistence allows those features to evolve independently while compatible clients continue to use API v1.
 
 ## Roadmap
 

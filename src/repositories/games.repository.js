@@ -44,35 +44,20 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
     const fragment = bind(player);
     conditions.push(`(${contains('white', fragment)} OR ${contains('black', fragment)})`);
   }
-  const fragments = new Set([player, white, black, event]);
-  let usesTrigrams = false;
-  for (const fragment of fragments) {
-    if (fragment && /[\p{L}\p{N}]{3}/u.test(fragment)) {
-      usesTrigrams = true;
-      const pattern = bind(`%${fragment.replace(/[\\%_]/g, '\\$&')}%`);
-      conditions.push(`lower((white || chr(9) || black || chr(9) || event) COLLATE "und-x-icu") LIKE lower(${pattern}::text COLLATE "und-x-icu")`);
-    }
-  }
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
-  const shortSearch = !usesTrigrams && Array.from(fragments).some((fragment) => fragment && Array.from(fragment).length <= 2);
-  const materialization = conditions.length && !shortSearch ? 'MATERIALIZED' : 'NOT MATERIALIZED';
-  const count = conditions.length
-    ? 'SELECT count(*)::integer AS total FROM matching_games'
-    : 'SELECT total FROM catalog_size';
   const order = gameOrder[sort];
   const { rows } = await pool.query(
-    `WITH matching_games AS ${materialization} (
+    `WITH matching_games AS (
        SELECT ${summaryColumns}
        FROM games
        ${where}
      )
      SELECT game_page.*, totals.total
-     FROM (${count}) AS totals
+     FROM (SELECT count(*)::integer AS total FROM matching_games) AS totals
      LEFT JOIN LATERAL (
        SELECT * FROM matching_games
-       WHERE $2::bigint < totals.total
        ORDER BY ${order}
-       LIMIT $1 OFFSET $2
+       LIMIT $1 OFFSET LEAST($2::numeric, totals.total)::bigint
      ) AS game_page ON TRUE
      ORDER BY ${order}`,
     params,
@@ -88,9 +73,24 @@ export async function findGames({ player, white, black, event, yearFrom, yearTo,
 
 export async function findSuggestions(fields, prefix) {
   const { rows } = await pool.query(
-    `SELECT (array_agg(value ORDER BY occurrences DESC, value))[1] AS value
-     FROM game_suggestions
-     WHERE field = ANY($1::text[]) AND search_key ^@ (lower($2::text COLLATE "und-x-icu") COLLATE "C")
+    `WITH candidates AS (
+       SELECT value, lower(value COLLATE "und-x-icu") COLLATE "C" AS search_key
+       FROM games
+       CROSS JOIN LATERAL (VALUES
+         ('white', btrim(white) COLLATE "C"),
+         ('black', btrim(black) COLLATE "C"),
+         ('event', btrim(event) COLLATE "C")
+       ) AS entries(field, value)
+       WHERE field = ANY($1::text[]) AND value NOT IN ('', '?')
+     ),
+     frequencies AS (
+       SELECT search_key, value, count(*) AS occurrences
+       FROM candidates
+       WHERE search_key ^@ (lower($2::text COLLATE "und-x-icu") COLLATE "C")
+       GROUP BY search_key, value
+     )
+     SELECT (array_agg(value ORDER BY occurrences DESC, value))[1] AS value
+     FROM frequencies
      GROUP BY search_key
      ORDER BY (search_key = (lower($2::text COLLATE "und-x-icu") COLLATE "C")) DESC, sum(occurrences) DESC, search_key
      LIMIT 8`,

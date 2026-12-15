@@ -3,7 +3,7 @@ import pg from 'pg';
 
 const pool = new pg.Pool({
   host: process.env.PGHOST || '127.0.0.1',
-  database: process.env.PGDATABASE || 'chess_station_catalog',
+  database: process.env.PGDATABASE || 'chess_station_demo',
   user: process.env.PGUSER || 'chess_station',
 });
 
