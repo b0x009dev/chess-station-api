@@ -15,7 +15,7 @@ try {
     .reverse();
 
   if (files.length === 0) {
-    throw new Error('В каталоге demo-games нет PGN-файлов');
+    throw new Error('No PGN files found in demo-games.');
   }
 
   for (const name of files) {
@@ -25,8 +25,8 @@ try {
     created += 1;
   }
 
-  console.log(`Загружено партий: ${created}`);
+  console.log(`Loaded ${created} games.`);
 } catch (error) {
-  console.error(`Загружено партий: ${created}. ${file ?? 'demo-games'}. ${error.message}`);
+  console.error(`Stopped after loading ${created} games. ${file ?? 'demo-games'}: ${error.message}`);
   process.exitCode = 1;
 }
